@@ -8,7 +8,7 @@ public class Main {
     public static void main(String[] args) throws IOException {
 
         CharStream input = CharStreams.fromFileName("input.js");
-        var lexer = new MiniJS(input);
+        var lexer = new MiniJSLexer(input);
 
         lexer.removeErrorListeners();
         CustomErrorListener errorListener = new CustomErrorListener();

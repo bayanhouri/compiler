@@ -1,4 +1,4 @@
-lexer grammar MiniJS;
+lexer grammar MiniJSLexer;
 
 tokens {
     STRING,
@@ -9,62 +9,62 @@ tokens {
 }
 
 
-Break      : 'break' ;          Case     : 'case' ;      Catch    : 'catch' ;
-Class      : 'class' ;          Const    : 'const' ;     Continue : 'continue' ;
-Default    : 'default' ;        Delete   : 'delete' ;    Do       : 'do' ;
-Else       : 'else' ;           Export   : 'export' ;    Extends  : 'extends' ;
-Finally    : 'finally' ;        For      : 'for' ;       Function : 'function' ;
-If         : 'if' ;             Import   : 'import' ;    In       : 'in' ;
-Instanceof : 'instanceof' ;     New      : 'new' ;       Return   : 'return' ;
-Super      : 'super' ;          Switch   : 'switch' ;    This     : 'this' ;
-Throw      : 'throw' ;          Try      : 'try' ;       Typeof   : 'typeof' ;
-Var        : 'var' ;            Void     : 'void' ;      While    : 'while' ;
-Await      : 'await' ;          Debugger : 'debugger' ;  Enum     : 'enum' ;
-With       : 'with' ;           Yield    : 'yield' ;     Let      : 'let' ;
-Boolean    : 'true' | 'false' ; NULL     : 'null';
+BREAK      : 'break' ;          CASE     : 'case' ;      CATCH    : 'catch' ;
+CLASS      : 'class' ;          CONST    : 'const' ;     CONTINUE : 'continue' ;
+DEFAULT    : 'default' ;        DELETE   : 'delete' ;    DO       : 'do' ;
+ELSE       : 'else' ;           EXPORT   : 'export' ;    EXTENDS  : 'extends' ;
+FINALLY    : 'finally' ;        FOR      : 'for' ;       FUNCTION : 'function' ;
+IF         : 'if' ;             IMPORT   : 'import' ;    IN       : 'in' ;
+INSTANCEOF : 'instanceof' ;     NEW      : 'new' ;       RETURN   : 'return' ;
+SUPER      : 'super' ;          SWITCH   : 'switch' ;    THIS     : 'this' ;
+THROW      : 'throw' ;          TRY      : 'try' ;       TYPEOF   : 'typeof' ;
+VAR        : 'var' ;            VOID     : 'void' ;      WHILE    : 'while' ;
+AWAIT      : 'await' ;          DEBUGGER : 'debugger' ;  ENUM     : 'enum' ;
+WITH       : 'with' ;           YIELD    : 'yield' ;     LET      : 'let' ;
+BOOLEAN    : 'true' | 'false' ; NULL     : 'null' ;
 
 
 
-Identifier : [a-zA-Z_$][a-zA-Z0-9_$]* ;
+IDENTIFIER : [a-zA-Z_$][a-zA-Z0-9_$]* ;
 
 
-Assign       : '=' ;   Equals          : '==' ;   StrictEquals    : '===' ;
-Not          : '!' ;   NotEquals       : '!=' ;   StrictNotEquals : '!==' ;
-Lt           : '<' ;   Gt              : '>' ;    Le              : '<=' ;     Ge : '>=' ;
-Plus         : '+' ;   Minus           : '-' ;    Multiply        : '*' ;      Divide : '/' ;
-Mod          : '%' ;   And             : '&&' ;   Or              : '||' ;     Increment : '++' ;
-Decrement    : '--' ;  BitAnd          : '&' ;    BitOr           : '|' ;      BitXor : '^' ;
-BitNot       : '~' ;   Shl             : '<<' ;   Shr             : '>>' ;     Ushr : '>>>' ;
-PlusAssign   : '+=' ;  MinusAssign     : '-=' ;
+ASSIGN       : '=' ;   EQUALS          : '==' ;   STRICT_EQUALS     : '===' ;
+NOT          : '!' ;   NOT_EQUALS      : '!=' ;   STRICT_NOT_EQUALS : '!==' ;
+LT           : '<' ;   GT              : '>' ;    LE                : '<=' ;     GE : '>=' ;
+PLUS         : '+' ;   MINUS           : '-' ;    MULTIPLY          : '*' ;      DIVIDE : '/' ;
+MOD          : '%' ;   AND             : '&&' ;   OR                : '||' ;     INCREMENT : '++' ;
+DECREMENT    : '--' ;  BIT_AND         : '&' ;    BIT_OR            : '|' ;      BIT_XOR : '^' ;
+BIT_NOT      : '~' ;   SHL             : '<<' ;   SHR               : '>>' ;     USHR : '>>>' ;
+PLUS_ASSIGN  : '+=' ;  MINUS_ASSIGN    : '-=' ;
 
-Exponentiation       : '**' ;
-ExponentiationAssign : '**=' ;
+EXPONENTIATION        : '**' ;
+EXPONENTIATION_ASSIGN : '**=' ;
 
-MultiplyAssign : '*=' ;
-DivideAssign   : '/=' ;
-ModAssign      : '%=' ;
+MULTIPLY_ASSIGN : '*=' ;
+DIVIDE_ASSIGN   : '/=' ;
+MOD_ASSIGN      : '%=' ;
 
-BitAndAssign : '&=' ;
-BitOrAssign  : '|=' ;
-BitXorAssign : '^=' ;
+BIT_AND_ASSIGN : '&=' ;
+BIT_OR_ASSIGN  : '|=' ;
+BIT_XOR_ASSIGN : '^=' ;
 
-ShlAssign  : '<<=' ;
-ShrAssign  : '>>=' ;
-UshrAssign : '>>>=' ;
+SHL_ASSIGN  : '<<=' ;
+SHR_ASSIGN  : '>>=' ;
+USHR_ASSIGN : '>>>=' ;
 
-AndAssign : '&&=' ;
-OrAssign  : '||=' ;
+AND_ASSIGN : '&&=' ;
+OR_ASSIGN  : '||=' ;
 
-NullishCoalescing : '??' ;
-NullishAssign     : '??=' ;
+NULLISH_COALESCING : '??' ;
+NULLISH_ASSIGN     : '??=' ;
 
-OptionalChaining : '?.' ;
-Arrow            : '=>' ;
+OPTIONAL_CHAINING : '?.' ;
+ARROW             : '=>' ;
 
-OpenParen    : '(' ;   CloseParen      : ')' ;    OpenBracket     : '[' ;      CloseBracket : ']' ;
-OpenBrace    : '{' ;   CloseBrace      : '}' ;
-SemiColon    : ';' ;   Comma           : ',' ;    Dot             : '.' ;      Ellipsis : '...' ;
-Question     : '?' ;   Colon           : ':' ;
+OPEN_PAREN    : '(' ;   CLOSE_PAREN      : ')' ;    OPEN_BRACKET     : '[' ;      CLOSE_BRACKET : ']' ;
+OPEN_BRACE    : '{' ;   CLOSE_BRACE      : '}' ;
+SEMI_COLON    : ';' ;   COMMA            : ',' ;    DOT              : '.' ;      ELLIPSIS : '...' ;
+QUESTION      : '?' ;   COLON            : ':' ;
 
 
 BIGINT
