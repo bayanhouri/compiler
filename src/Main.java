@@ -7,7 +7,7 @@ import java.io.IOException;
 public class Main {
     public static void main(String[] args) throws IOException {
 
-        CharStream input = CharStreams.fromFileName("input.js");
+        CharStream input = CharStreams.fromFileName(args.length > 0 ? args[0] : "input.js");
         var lexer = new MiniJSLexer(input);
 
         lexer.removeErrorListeners();
@@ -34,10 +34,9 @@ public class Main {
             } else {
 
                 System.out.println(
-                        "[Text: " + token.getText() +
+                        "Text: [" + escapeNewlines(token.getText()) +
                                 "] -> Type: " + tokenTypeName +
-                                " | Line: " + token.getLine() +
-                                " | Column: " + (token.getCharPositionInLine() + 1)
+                                " (" + token.getLine() + ":" + (token.getCharPositionInLine() + 1) + ")"
                 );
             }
         }
@@ -61,24 +60,33 @@ public class Main {
         String errorMessage;
 
         switch (tokenTypeName) {
-            case "INVALID_EXPONENT" -> errorMessage = "Missing digits after exponent marker.";
-            case "INVALID_HEX_NUMBER" -> errorMessage = "Invalid hexadecimal number. Expected digits from 0-9 or A-F.";
-            case "INVALID_OCTAL_NUMBER" -> errorMessage = "Invalid octal number. Only digits 0-7 are allowed.";
-            case "INVALID_BINARY_NUMBER" -> errorMessage = "Invalid binary number. Only 0 and 1 are allowed.";
-            case "ERROR_TOKEN" -> errorMessage = "Unrecognized character.";
-            case "INVALID_NUMBER_SUFFIX" -> errorMessage = "Identifier cannot immediately follow a numeric literal.";
-            case "UNTERMINATED_COMMENT" -> errorMessage = "Multi-line comment was not closed. Expected '*/'.";
-            case "UNTERMINATED_STRING" -> errorMessage = "String literal is not closed.";
-            case "UNTERMINATED_TEMPLATE" -> errorMessage = "Template literal is not closed.";
+            case "INVALID_EXPONENT" -> errorMessage = "Invalid or unexpected token: missing digits after exponent marker.";
+            case "INVALID_HEX_NUMBER" -> errorMessage = "Invalid or unexpected token: invalid hexadecimal number.";
+            case "INVALID_OCTAL_NUMBER" -> errorMessage = "Invalid or unexpected token: invalid octal number (only 0-7 allowed).";
+            case "INVALID_BINARY_NUMBER" -> errorMessage = "Invalid or unexpected token: invalid binary number (only 0 and 1 allowed).";
+            case "INVALID_BIGINT" -> errorMessage = "Invalid or unexpected token: invalid BigInt literal.";
+            case "ERROR_TOKEN" -> errorMessage = "Invalid or unexpected token.";
+            case "INVALID_NUMBER_SUFFIX" -> errorMessage = "Invalid or unexpected token: invalid numeric literal suffix.";
+            case "UNTERMINATED_COMMENT" -> errorMessage = "Invalid or unexpected token: multi-line comment was not closed.";
+            case "UNTERMINATED_STRING" -> errorMessage = "Invalid or unexpected token: string literal is not closed.";
+            case "UNTERMINATED_TEMPLATE" -> errorMessage = "Invalid or unexpected token: template literal is not closed.";
 
-            default -> errorMessage = "Invalid lexical token.";
+            default -> errorMessage = "Invalid or unexpected token.";
         }
-        String errorMsg =
-                "Error at Line: " + token.getLine() +
-                        ", Column: " + (token.getCharPositionInLine() + 1) +
-                        "\nType: " + tokenTypeName +
-                        "\nMessage: " + errorMessage +
-                        "\nText: " + token.getText();
-        return errorMsg;
+        String cleanText = escapeNewlines(stripTrailingNewline(token.getText()));
+        return "Error at " + token.getLine() + ":" + (token.getCharPositionInLine() + 1) +
+                "  " + errorMessage + " Text: [" + cleanText + "]";
+    }
+
+    private static String stripTrailingNewline(String text) {
+        return text.replaceAll("[\r\n\u2028\u2029]+$", "");
+    }
+
+    private static String escapeNewlines(String text) {
+        return text
+                .replace("\r", "\\r")
+                .replace("\n", "\\n")
+                .replace("\u2028", "\\u2028")
+                .replace("\u2029", "\\u2029");
     }
 }

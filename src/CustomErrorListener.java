@@ -13,8 +13,8 @@ public class CustomErrorListener extends BaseErrorListener {
     public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol,
                             int line, int charPositionInLine, String msg, RecognitionException e) {
 
-        String errorMsg = String.format("العمود: %d - السطر: %d | Error at: Invalid or unexpected token (Line %d, Col %d)",
-                charPositionInLine, line, line, charPositionInLine);
+        String errorMsg = String.format("Error at %d:%d  Invalid or unexpected token: %s",
+                line, charPositionInLine + 1, msg);
         lexicalErrors.add(errorMsg);
     }
 }

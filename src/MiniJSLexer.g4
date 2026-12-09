@@ -2,10 +2,24 @@ lexer grammar MiniJSLexer;
 
 tokens {
     STRING,
-    TEMPLATE_STRING,
     UNTERMINATED_COMMENT,
     UNTERMINATED_STRING,
-    UNTERMINATED_TEMPLATE
+    UNTERMINATED_TEMPLATE,
+    TEMPLATE_CHUNK
+}
+
+@lexer::members {
+    @Override
+    public Token emitEOF() {
+        if (_mode == TEMPLATE_MODE) {
+            _type = UNTERMINATED_TEMPLATE;
+            _channel = DEFAULT_TOKEN_CHANNEL;
+            _mode = DEFAULT_MODE;
+            _modeStack.clear();
+            return emit();
+        }
+        return super.emitEOF();
+    }
 }
 
 
@@ -23,9 +37,23 @@ AWAIT      : 'await' ;          DEBUGGER : 'debugger' ;  ENUM     : 'enum' ;
 WITH       : 'with' ;           YIELD    : 'yield' ;     LET      : 'let' ;
 BOOLEAN    : 'true' | 'false' ; NULL     : 'null' ;
 
+// Contextual keywords (also valid as identifiers in parser)
+ASYNC      : 'async' ;          OF       : 'of' ;        STATIC   : 'static' ;
+GET        : 'get' ;            SET      : 'set' ;       FROM     : 'from' ;
+AS         : 'as' ;
 
+PRIVATE_IDENTIFIER : '#' IDENTIFIER_START IDENTIFIER_PART* ;
+IDENTIFIER         : IDENTIFIER_START IDENTIFIER_PART* ;
 
-IDENTIFIER : [a-zA-Z_$][a-zA-Z0-9_$]* ;
+fragment IDENTIFIER_START
+    : [a-zA-Z_$]
+    | [\p{L}]
+    ;
+
+fragment IDENTIFIER_PART
+    : IDENTIFIER_START
+    | [0-9\p{Nd}\p{Mn}\p{Mc}\p{Pc}\u200C\u200D]
+    ;
 
 
 ASSIGN       : '=' ;   EQUALS          : '==' ;   STRICT_EQUALS     : '===' ;
@@ -62,58 +90,66 @@ OPTIONAL_CHAINING : '?.' ;
 ARROW             : '=>' ;
 
 OPEN_PAREN    : '(' ;   CLOSE_PAREN      : ')' ;    OPEN_BRACKET     : '[' ;      CLOSE_BRACKET : ']' ;
-OPEN_BRACE    : '{' ;   CLOSE_BRACE      : '}' ;
+OPEN_BRACE    : '{' -> pushMode(DEFAULT_MODE) ;
+CLOSE_BRACE   : '}' { if (!_modeStack.isEmpty()) popMode(); } ;
 SEMI_COLON    : ';' ;   COMMA            : ',' ;    DOT              : '.' ;      ELLIPSIS : '...' ;
 QUESTION      : '?' ;   COLON            : ':' ;
 
+fragment DEC_DIGITS : [0-9] ('_'? [0-9])* ;
+fragment HEX_DIGITS : [0-9a-fA-F] ('_'? [0-9a-fA-F])* ;
+fragment OCT_DIGITS : [0-7] ('_'? [0-7])* ;
+fragment BIN_DIGITS : [01] ('_'? [01])* ;
 
 BIGINT
-    : ('0' [xX] [0-9a-fA-F]+
-      | '0' [oO] [0-7]+
-      | '0' [bB] [01]+
+    : ('0' [xX] HEX_DIGITS
+      | '0' [oO] OCT_DIGITS
+      | '0' [bB] BIN_DIGITS
       | '0'
-      | [1-9] [0-9]*)
+      | [1-9] ('_'? [0-9])*)
       'n'
     ;
 
-
-HEX_NUMBER   : '0' [xX] [0-9a-fA-F]+ ;
-OCTAL_NUMBER : '0' [oO] [0-7]+ ;
+HEX_NUMBER   : '0' [xX] HEX_DIGITS ;
+OCTAL_NUMBER : '0' [oO] OCT_DIGITS ;
 INVALID_OCTAL_NUMBER
     : '0' [oO] [0-9a-zA-Z_$]*
     ;
-BINARY_NUMBER: '0' [bB] [01]+ ;
+BINARY_NUMBER: '0' [bB] BIN_DIGITS ;
 INVALID_BINARY_NUMBER
     : '0' [bB] [0-9a-zA-Z_$]*
     ;
 
+INVALID_BIGINT
+    : (DEC_DIGITS '.' DEC_DIGITS? | '.' DEC_DIGITS | DEC_DIGITS [eE] [+-]? DEC_DIGITS | '0' [0-9_]+) 'n'
+    ;
+
 FLOAT
-    : [0-9]+ '.' [0-9]* ([eE] [+-]? [0-9]+)?
-    | '.' [0-9]+ ([eE] [+-]? [0-9]+)?
-    | [0-9]+ [eE] [+-]? [0-9]+
+    : DEC_DIGITS '.' DEC_DIGITS? ([eE] [+-]? DEC_DIGITS)?
+    | '.' DEC_DIGITS ([eE] [+-]? DEC_DIGITS)?
+    | DEC_DIGITS [eE] [+-]? DEC_DIGITS
     ;
 INVALID_EXPONENT
-    : ([0-9]+ ('.' [0-9]*)? | '.' [0-9]+)
+    : (DEC_DIGITS ('.' DEC_DIGITS?)? | '.' DEC_DIGITS)
       [eE] [+-]?
     ;
-INTEGER      : [0-9]+ ;
+INTEGER      : DEC_DIGITS ;
 INVALID_HEX_NUMBER
     : '0' [xX] [a-zA-Z0-9_$]*
     ;
 INVALID_NUMBER_SUFFIX
-    : [0-9]+ [a-zA-Z_$] [a-zA-Z0-9_$]*
+    : DEC_DIGITS ( '__' [a-zA-Z0-9_$]* | '_' | [a-zA-Z$] [a-zA-Z0-9_$]* )
     ;
 
 LINE_COMMENT
-    : '//' ~[\r\n]* -> skip
+    : '//' ~[\r\n\u2028\u2029]* -> skip
     ;
 
 BLOCK_COMMENT_START : '/*' -> more, mode(BLOCK_COMMENT_MODE);
 STRING_START_DOUBLE : '"'  -> more, mode(STR_DOUBLE_MODE) ;
 STRING_START_SINGLE : '\'' -> more, mode(STR_SINGLE_MODE) ;
-TEMPLATE_START      : '`'  -> more, mode(TEMPLATE_MODE) ;
+TEMPLATE_START      : '`'  -> pushMode(TEMPLATE_MODE) ;
 
-WS           : [ \t\r\n]+ -> skip ;
+WS           : [ \t\r\n\f\u000B\u00A0\uFEFF\u2028\u2029]+ -> skip ;
 
 ERROR_TOKEN  : . ;
 
@@ -121,7 +157,7 @@ ERROR_TOKEN  : . ;
 mode STR_DOUBLE_MODE;
 
     STR_DOUBLE_LINE_CONT
-        : '\\' ('\r\n' | '\n' | '\r') -> more
+        : '\\' ('\r\n' | '\n' | '\r' | '\u2028' | '\u2029') -> more
         ;
 
     STR_DOUBLE_ESCAPE
@@ -129,11 +165,11 @@ mode STR_DOUBLE_MODE;
         ;
 
     STR_DOUBLE_TEXT
-        : ~["\\\r\n] -> more
+        : ~["\\\r\n\u2028\u2029] -> more
         ;
 
     UNTERMINATED_STR_D
-        : ('\r\n' | '\n' | '\r')
+        : ('\r\n' | '\n' | '\r' | '\u2028' | '\u2029')
           -> type(UNTERMINATED_STRING), mode(DEFAULT_MODE)
         ;
 
@@ -148,7 +184,7 @@ mode STR_DOUBLE_MODE;
 mode STR_SINGLE_MODE;
 
     STR_SINGLE_LINE_CONT
-        : '\\' ('\r\n' | '\n' | '\r') -> more
+        : '\\' ('\r\n' | '\n' | '\r' | '\u2028' | '\u2029') -> more
         ;
 
     STR_SINGLE_ESCAPE
@@ -156,11 +192,11 @@ mode STR_SINGLE_MODE;
         ;
 
     STR_SINGLE_TEXT
-        : ~['\\\r\n] -> more
+        : ~['\\\r\n\u2028\u2029] -> more
         ;
 
     UNTERMINATED_STR_S
-        : ('\r\n' | '\n' | '\r')
+        : ('\r\n' | '\n' | '\r' | '\u2028' | '\u2029')
           -> type(UNTERMINATED_STRING), mode(DEFAULT_MODE)
         ;
 
@@ -175,20 +211,24 @@ mode STR_SINGLE_MODE;
 
 mode TEMPLATE_MODE;
 
-    TEMPLATE_ESCAPE
-        : '\\' . -> more
+    TEMPLATE_EXPR_START
+        : '${' -> pushMode(DEFAULT_MODE)
         ;
 
-    TEMPLATE_TEXT
-        : ~[`\\] -> more
+    TEMPLATE_END
+        : '`' -> popMode
+        ;
+
+    TEMPLATE_CHUNK
+        : ( '\\' . | ~[`\\$] | '$' ~[{`\\$] )+
+        ;
+
+    TEMPLATE_DOLLAR
+        : '$' -> type(TEMPLATE_CHUNK)
         ;
 
     EOF_IN_TEMPLATE
         : EOF -> type(UNTERMINATED_TEMPLATE), mode(DEFAULT_MODE)
-        ;
-
-    TEMPLATE_END
-        : '`' -> type(TEMPLATE_STRING), mode(DEFAULT_MODE)
         ;
 
 

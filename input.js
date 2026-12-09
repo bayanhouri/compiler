@@ -46,7 +46,9 @@ var t9 = `a ${ `b ${ `c ${d}` }` } e`;         // templates nested 3 levels
 var t13 = `back\\slash and \n escape`;         // escapes are kept as written
 
 // ---- 4. Comments ----------------------------------------------------
-
+// Single-line comment (skipped by lexer)
+/* Multi-line
+   comment (skipped by lexer) */
 
 // ---- 5. Numbers -----------------------------------------------------
 var n1 = 42;            // INTEGER
@@ -63,3 +65,12 @@ var n11 = 123n;         // BIGINT
 var n12 = 0xFFn;        // BIGINT (hex)
 var n13 = 1_0.0_1;      // separators in both parts
 var n14 = 0;            // zero
+
+// ---- 6. Private fields, Contextual keywords & Unicode ---------------
+class Counter {
+    #count = 0;
+    static async getNext() {
+        for (const item of [1, 2]) { }
+    }
+}
+let café = 1;
