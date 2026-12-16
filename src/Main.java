@@ -1,56 +1,64 @@
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
+import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.Token;
+import org.antlr.v4.runtime.tree.ParseTree;
 
 import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) throws IOException {
+        String filePath = args.length > 0 ? args[0] : "input.js";
+        CharStream input = CharStreams.fromFileName(filePath);
 
-        CharStream input = CharStreams.fromFileName(args.length > 0 ? args[0] : "input.js");
         var lexer = new MiniJSLexer(input);
-
         lexer.removeErrorListeners();
-        CustomErrorListener errorListener = new CustomErrorListener();
-        lexer.addErrorListener(errorListener);
+        lexer.addErrorListener(new CustomErrorListener(true));
 
         CustomErrorListener.lexicalErrors.clear();
+        CustomErrorListener.syntaxErrors.clear();
 
-        System.out.println("--- Tokens Found ---");
-        for (Token token : lexer.getAllTokens()) {
+        CommonTokenStream tokens = new CommonTokenStream(lexer);
+        tokens.fill();
+
+        for (Token token : tokens.getTokens()) {
+            if (token.getType() == Token.EOF) {
+                continue;
+            }
             String tokenTypeName = lexer.getVocabulary().getSymbolicName(token.getType());
-
-            boolean isError =
+            boolean isError = tokenTypeName != null && (
                     "ERROR_TOKEN".equals(tokenTypeName)
                             || tokenTypeName.startsWith("INVALID_")
-                            || tokenTypeName.startsWith("UNTERMINATED_");
+                            || tokenTypeName.startsWith("UNTERMINATED_")
+            );
 
             if (isError) {
-
-                String errorMsg = getErrorMsg(token, tokenTypeName);
-
-                CustomErrorListener.lexicalErrors.add(errorMsg);
-
-            } else {
-
-                System.out.println(
-                        "Text: [" + escapeNewlines(token.getText()) +
-                                "] -> Type: " + tokenTypeName +
-                                " (" + token.getLine() + ":" + (token.getCharPositionInLine() + 1) + ")"
-                );
+                CustomErrorListener.lexicalErrors.add(getErrorMsg(token, tokenTypeName));
             }
         }
 
-        System.out.println("\n--- Lexical Errors: " +
-                CustomErrorListener.lexicalErrors.size() + " ---");
-
+        System.out.println("--- Lexical Errors: " + CustomErrorListener.lexicalErrors.size() + " ---");
         if (CustomErrorListener.lexicalErrors.isEmpty()) {
-
             System.out.println("No lexical errors found.");
-
         } else {
-
             for (String error : CustomErrorListener.lexicalErrors) {
+                System.out.println(error);
+            }
+        }
+
+        var parser = new MiniJSParser(tokens);
+        parser.removeErrorListeners();
+        parser.addErrorListener(new CustomErrorListener(false));
+
+        ParseTree tree = parser.program();
+
+        System.out.println("\n--- Syntax Errors: " + CustomErrorListener.syntaxErrors.size() + " ---");
+        if (CustomErrorListener.syntaxErrors.isEmpty()) {
+            System.out.println("Parsing succeeded! No syntax errors found.");
+            System.out.println("\n--- Parse Tree ---");
+            System.out.println(tree.toStringTree(parser));
+        } else {
+            for (String error : CustomErrorListener.syntaxErrors) {
                 System.out.println(error);
             }
         }
@@ -70,7 +78,6 @@ public class Main {
             case "UNTERMINATED_COMMENT" -> errorMessage = "Invalid or unexpected token: multi-line comment was not closed.";
             case "UNTERMINATED_STRING" -> errorMessage = "Invalid or unexpected token: string literal is not closed.";
             case "UNTERMINATED_TEMPLATE" -> errorMessage = "Invalid or unexpected token: template literal is not closed.";
-
             default -> errorMessage = "Invalid or unexpected token.";
         }
         String cleanText = escapeNewlines(stripTrailingNewline(token.getText()));

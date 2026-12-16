@@ -9,6 +9,55 @@ tokens {
 }
 
 @lexer::members {
+    private Token lastToken = null;
+
+    @Override
+    public Token nextToken() {
+        Token next = super.nextToken();
+        if (next.getChannel() == DEFAULT_TOKEN_CHANNEL) {
+            this.lastToken = next;
+        }
+        return next;
+    }
+
+    private boolean isRegexPossible() {
+        if (this.lastToken == null) {
+            return true;
+        }
+        switch (this.lastToken.getType()) {
+            case IDENTIFIER:
+            case PRIVATE_IDENTIFIER:
+            case NULL:
+            case BOOLEAN:
+            case THIS:
+            case SUPER:
+            case INTEGER:
+            case FLOAT:
+            case HEX_NUMBER:
+            case OCTAL_NUMBER:
+            case BINARY_NUMBER:
+            case BIGINT:
+            case STRING:
+            case TEMPLATE_END:
+            case REGEX:
+            case CLOSE_PAREN:
+            case CLOSE_BRACKET:
+            case CLOSE_BRACE:
+            case INCREMENT:
+            case DECREMENT:
+            case ASYNC:
+            case OF:
+            case STATIC:
+            case GET:
+            case SET:
+            case FROM:
+            case AS:
+                return false;
+            default:
+                return true;
+        }
+    }
+
     @Override
     public Token emitEOF() {
         if (_mode == TEMPLATE_MODE) {
@@ -145,6 +194,30 @@ LINE_COMMENT
     ;
 
 BLOCK_COMMENT_START : '/*' -> more, mode(BLOCK_COMMENT_MODE);
+REGEX
+    : {isRegexPossible()}? '/' REGEX_FIRST_CHAR REGEX_CHAR* '/' [a-zA-Z]*
+    ;
+
+fragment REGEX_FIRST_CHAR
+    : ~[\r\n\u2028\u2029[*\\/]
+    | REGEX_BACKSLASH_SEQUENCE
+    | REGEX_CLASS
+    ;
+
+fragment REGEX_CHAR
+    : ~[\r\n\u2028\u2029[\\/]
+    | REGEX_BACKSLASH_SEQUENCE
+    | REGEX_CLASS
+    ;
+
+fragment REGEX_BACKSLASH_SEQUENCE
+    : '\\' ~[\r\n\u2028\u2029]
+    ;
+
+fragment REGEX_CLASS
+    : '[' ( ~[\r\n\u2028\u2029\]\\] | REGEX_BACKSLASH_SEQUENCE )* ']'
+    ;
+
 STRING_START_DOUBLE : '"'  -> more, mode(STR_DOUBLE_MODE) ;
 STRING_START_SINGLE : '\'' -> more, mode(STR_SINGLE_MODE) ;
 TEMPLATE_START      : '`'  -> pushMode(TEMPLATE_MODE) ;

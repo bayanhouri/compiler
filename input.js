@@ -74,3 +74,8 @@ class Counter {
     }
 }
 let café = 1;
+
+// ---- 7. Regex vs Division -------------------------------------------
+var r1 = /ab+c/gi;
+var r2 = /[a/b]\/c/u;
+var div = 8 / 4 / 2;
