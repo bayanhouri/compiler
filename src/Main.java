@@ -8,7 +8,7 @@ import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        String filePath = args.length > 0 ? args[0] : "input.js";
+        String filePath = args.length > 0 ? args[0] : "tests/Model_A_Tests.js";
         CharStream input = CharStreams.fromFileName(filePath);
 
         var lexer = new MiniJSLexer(input);

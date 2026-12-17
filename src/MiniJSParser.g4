@@ -43,7 +43,12 @@ labelledStatement
     ;
 
 expressionStatement
-    : {_input.LA(1) != OPEN_BRACE && _input.LA(1) != FUNCTION && _input.LA(1) != CLASS}?
+    : {
+        _input.LA(1) != OPEN_BRACE
+        && _input.LA(1) != FUNCTION
+        && _input.LA(1) != CLASS
+        && !(_input.LA(1) == ASYNC && _input.LA(2) == FUNCTION)
+      }?
       expression eos
     ;
 
@@ -219,7 +224,7 @@ constDeclaration
 
 identifier
     : IDENTIFIER
-    | ASYNC
+    | {_input.LA(2) != FUNCTION}? ASYNC
     | OF
     | STATIC
     | GET
@@ -260,7 +265,8 @@ functionExpression
     ;
 
 arrowFunction
-    : ASYNC? arrowParameters ARROW (functionBody | expression)
+    : {_input.LA(1) != ASYNC || _input.LA(2) != FUNCTION}?
+      ASYNC? arrowParameters ARROW (functionBody | expression)
     ;
 
 arrowParameters
@@ -373,7 +379,7 @@ expression
     |<assoc=right> expression assignmentOperator expression
     // ---- تنسيق مع الشخص الرابع ----
     | YIELD MULTIPLY? expression?
-    | arrowFunction
+    | {_input.LA(1) != FUNCTION && (_input.LA(1) != ASYNC || _input.LA(2) != FUNCTION)}? arrowFunction
     // ---- الأساس ----
     | primaryExpression
     ;
