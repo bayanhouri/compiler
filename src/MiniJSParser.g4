@@ -4,11 +4,6 @@ options {
     tokenVocab = MiniJSLexer;
 }
 
-
-// =====================================================================
-// الشخص الثالث: البنية العامة للبرنامج والتعليمات والتحكم بالتدفق
-// =====================================================================
-
 program
     : statement* EOF
     ;
@@ -38,7 +33,7 @@ statement
     | debuggerStatement     # DebuggerStmt
     ;
 
-// ---------------- التعليمات البسيطة والقفز ----------------
+
 emptyStatement
     : SEMI_COLON
     ;
@@ -78,7 +73,7 @@ debuggerStatement
     : DEBUGGER eos
     ;
 
-// ---------------- تعليمات الشرط والاختيار ----------------
+
 ifStatement
     : IF OPEN_PAREN expression CLOSE_PAREN statement (ELSE statement)?
     ;
@@ -99,7 +94,7 @@ defaultClause
     : DEFAULT COLON statement*
     ;
 
-// ---------------- تعليمات الحلقات ----------------
+
 iterationStatement
     : DO statement WHILE OPEN_PAREN expression CLOSE_PAREN SEMI_COLON?
         # DoWhileStmt
@@ -125,7 +120,7 @@ forEachTarget
     | expression
     ;
 
-// ---------------- معالجة الأخطاء ----------------
+
 tryStatement
     : TRY block (catchClause finallyClause? | finallyClause)
     ;
@@ -139,11 +134,7 @@ finallyClause
     ;
 
 
-// =====================================================================
-// الشخص الثاني: القيم وهياكل البيانات والتفكيك والتصريحات
-// =====================================================================
 
-// ---------------- القيم الأساسية ----------------
 literal
     : INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER
     | BIGINT | STRING | BOOLEAN | NULL | REGEX
@@ -155,7 +146,7 @@ templateLiteral
       TEMPLATE_END
     ;
 
-// ---------------- المصفوفات ----------------
+
 arrayLiteral
     : OPEN_BRACKET (arrayElement? COMMA)* arrayElement? CLOSE_BRACKET
     ;
@@ -164,23 +155,23 @@ arrayElement
     : ELLIPSIS? expression
     ;
 
-// ---------------- الكائنات ----------------
+
 objectLiteral
     : OPEN_BRACE (propertyDefinition (COMMA propertyDefinition)* COMMA?)? CLOSE_BRACE
     ;
 
 propertyDefinition
-    : propertyName COLON expression     // key: value
-    | methodDefinition                  // تابع
-    | identifier                        // اختصار { x }
-    | ELLIPSIS expression               // نشر { ...obj }
+    : propertyName COLON expression
+    | methodDefinition
+    | identifier
+    | ELLIPSIS expression
     ;
 
 propertyName
     : identifier | reservedWord | STRING
     | INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER | BIGINT
     | BOOLEAN | NULL
-    | OPEN_BRACKET expression CLOSE_BRACKET     // مفتاح محسوب
+    | OPEN_BRACKET expression CLOSE_BRACKET
     ;
 
 reservedWord
@@ -190,7 +181,7 @@ reservedWord
     | VAR | VOID | WHILE | AWAIT | DEBUGGER | ENUM | WITH | YIELD | LET
     ;
 
-// ---------------- التفكيك ----------------
+
 bindingPattern
     : OPEN_BRACKET (bindingDefault? COMMA)* (bindingDefault | restParameter)? CLOSE_BRACKET
     | OPEN_BRACE (objectRest | bindingProperty (COMMA bindingProperty)* (COMMA objectRest?)?)? CLOSE_BRACE
@@ -209,7 +200,7 @@ objectRest
     : ELLIPSIS identifier
     ;
 
-// ---------------- التصريحات ----------------
+
 variableStatement
     : (VAR | LET) variableDeclaration (COMMA variableDeclaration)* eos
     | CONST constDeclaration (COMMA constDeclaration)* eos
@@ -225,9 +216,6 @@ constDeclaration
     ;
 
 
-// =====================================================================
-// الشخص الرابع: المعرّفات والتوابع بكل أشكالها
-// =====================================================================
 
 identifier
     : IDENTIFIER
@@ -287,9 +275,6 @@ methodDefinition
     ;
 
 
-// =====================================================================
-// الشخص الخامس: الصفوف والوحدات (Classes & Modules)
-// =====================================================================
 
 classDeclaration
     : CLASS identifier (EXTENDS expression)? classBody
@@ -349,9 +334,6 @@ exportSpecifier
     ;
 
 
-// =====================================================================
-// الشخص الأول: التعابير والأولويات (Expressions & Precedence)
-// =====================================================================
 
 expression
     // ---- المستوى 1: الوصول والفهرسة والاستدعاء و new (الأعلى أولوية) ----
@@ -396,7 +378,7 @@ expression
     | primaryExpression
     ;
 
-// ما يأتي بعد new: وصول وفهرسة فقط، بدون استدعاء، حتى تبقى الأقواس تابعة لـ new
+
 newCallee
     : newCallee DOT memberName
     | newCallee OPEN_BRACKET expression CLOSE_BRACKET
@@ -404,7 +386,7 @@ newCallee
     | primaryExpression
     ;
 
-// الاسم بعد النقطة: يُسمح فيه بالكلمات المحجوزة مثل p.catch و map.delete
+
 memberName
     : identifier
     | PRIVATE_IDENTIFIER
