@@ -4,52 +4,55 @@ options {
     tokenVocab = MiniJSLexer;
 }
 
-program
-    : statement* EOF
+// =====================================================================
+// الشخص الثالث: البنية العامة للبرنامج والتعليمات والتحكم بالتدفق
+// =====================================================================
+
+prog
+    : statement* EOF                                                    # Program
     ;
 
 block
-    : OPEN_BRACE statement* CLOSE_BRACE
+    : OPEN_BRACE statement* CLOSE_BRACE                                 # BlockStatement
     ;
 
 statement
-    : block                 # BlockStmt
-    | variableStatement     # VarStmt
-    | functionDeclaration   # FuncDeclStmt
-    | classDeclaration      # ClassDeclStmt
-    | importStatement       # ImportStmt
-    | exportStatement       # ExportStmt
-    | emptyStatement        # EmptyStmt
-    | labelledStatement     # LabelledStmt
-    | expressionStatement   # ExprStmt
-    | ifStatement           # IfStmt
-    | switchStatement       # SwitchStmt
-    | iterationStatement    # IterStmt
-    | continueStatement     # ContinueStmt
-    | breakStatement        # BreakStmt
-    | returnStatement       # ReturnStmt
-    | throwStatement        # ThrowStmt
-    | tryStatement          # TryStmt
-    | debuggerStatement     # DebuggerStmt
+    : block                                                             # BlockStmt
+    | variableStatement                                                 # VarStmt
+    | functionDeclarationRule                                           # FuncDeclStmt
+    | classDeclarationRule                                              # ClassDeclStmt
+    | importStatement                                                   # ImportStmt
+    | exportStatement                                                   # ExportStmt
+    | emptyStatementRule                                                # EmptyStmt
+    | labelledStatementRule                                             # LabelledStmt
+    | expressionStatementRule                                           # ExprStmt
+    | ifStatementRule                                                   # IfStmt
+    | switchStatementRule                                               # SwitchStmt
+    | iterationStatement                                                # IterStmt
+    | continueStatementRule                                             # ContinueStmt
+    | breakStatementRule                                                # BreakStmt
+    | returnStatementRule                                               # ReturnStmt
+    | throwStatementRule                                                # ThrowStmt
+    | tryStatementRule                                                  # TryStmt
+    | debuggerStatementRule                                             # DebuggerStmt
     ;
 
-
-emptyStatement
-    : SEMI_COLON
+emptyStatementRule
+    : SEMI_COLON                                                        # EmptyStatement
     ;
 
-labelledStatement
-    : identifier COLON statement
+labelledStatementRule
+    : label=identifierRule COLON body=statement                         # LabeledStatement
     ;
 
-expressionStatement
+expressionStatementRule
     : {
         _input.LA(1) != OPEN_BRACE
         && _input.LA(1) != FUNCTION
         && _input.LA(1) != CLASS
         && !(_input.LA(1) == ASYNC && _input.LA(2) == FUNCTION)
       }?
-      expression eos
+      expression eos                                                    # ExpressionStatement
     ;
 
 eos
@@ -58,125 +61,142 @@ eos
     | { _input.LA(1) == CLOSE_BRACE }?
     ;
 
-returnStatement
-    : RETURN expression? eos
+returnStatementRule
+    : RETURN expression? eos                                            # ReturnStatement
     ;
 
-throwStatement
-    : THROW expression eos
+throwStatementRule
+    : THROW expression eos                                              # ThrowStatement
     ;
 
-breakStatement
-    : BREAK identifier? eos
+breakStatementRule
+    : BREAK label=identifierRule? eos                                   # BreakStatement
     ;
 
-continueStatement
-    : CONTINUE identifier? eos
+continueStatementRule
+    : CONTINUE label=identifierRule? eos                                # ContinueStatement
     ;
 
-debuggerStatement
-    : DEBUGGER eos
+debuggerStatementRule
+    : DEBUGGER eos                                                      # DebuggerStatement
     ;
 
-
-ifStatement
-    : IF OPEN_PAREN expression CLOSE_PAREN statement (ELSE statement)?
+ifStatementRule
+    : IF OPEN_PAREN test=expression CLOSE_PAREN
+      consequent=statement (ELSE alternate=statement)?                  # IfStatement
     ;
 
-switchStatement
-    : SWITCH OPEN_PAREN expression CLOSE_PAREN caseBlock
+switchStatementRule
+    : SWITCH OPEN_PAREN discriminant=expression CLOSE_PAREN caseBlock   # SwitchStatement
     ;
 
 caseBlock
-    : OPEN_BRACE caseClause* (defaultClause caseClause*)? CLOSE_BRACE
+    : OPEN_BRACE caseClause* (defaultClause caseClause*)? CLOSE_BRACE   # SwitchCaseBlock
     ;
 
 caseClause
-    : CASE expression COLON statement*
+    : CASE test=expression COLON statement*                             # SwitchCaseClause
     ;
 
 defaultClause
-    : DEFAULT COLON statement*
+    : DEFAULT COLON statement*                                          # SwitchDefaultClause
     ;
 
-
 iterationStatement
-    : DO statement WHILE OPEN_PAREN expression CLOSE_PAREN SEMI_COLON?
-        # DoWhileStmt
-    | WHILE OPEN_PAREN expression CLOSE_PAREN statement
-        # WhileStmt
-    | FOR OPEN_PAREN forInit expression? SEMI_COLON expression? CLOSE_PAREN statement
-        # ForStmt
-    | FOR OPEN_PAREN forEachTarget IN expression CLOSE_PAREN statement
-        # ForInStmt
-    | FOR OPEN_PAREN forEachTarget OF expression CLOSE_PAREN statement
-        # ForOfStmt
-    | FOR AWAIT OPEN_PAREN forEachTarget OF expression CLOSE_PAREN statement
-        # ForAwaitOfStmt
+    : DO body=statement WHILE OPEN_PAREN test=expression CLOSE_PAREN SEMI_COLON?
+        # DoWhileStatement
+    | WHILE OPEN_PAREN test=expression CLOSE_PAREN body=statement
+        # WhileStatement
+    | FOR OPEN_PAREN forInit test=expression? SEMI_COLON update=expression? CLOSE_PAREN body=statement
+        # ForStatement
+    | FOR OPEN_PAREN left=forEachTarget IN right=expression CLOSE_PAREN body=statement
+        # ForInStatement
+    | FOR OPEN_PAREN left=forEachTarget OF right=expression CLOSE_PAREN body=statement
+        # ForOfStatement
+    | FOR AWAIT OPEN_PAREN left=forEachTarget OF right=expression CLOSE_PAREN body=statement
+        # ForAwaitOfStatement
     ;
 
 forInit
-    : variableStatement
-    | expression? SEMI_COLON
+    : variableStatement                                                 # ForInitVar
+    | expression? SEMI_COLON                                            # ForInitExpr
     ;
 
 forEachTarget
-    : (VAR | LET | CONST) (identifier | bindingPattern)
-    | expression
+    : kind=(VAR | LET | CONST) (identifierRule | bindingPattern)        # ForEachVarDecl
+    | expression                                                        # ForEachExpr
+    ;
+
+tryStatementRule
+    : TRY block (catchClauseRule finallyClauseRule? | finallyClauseRule) # TryStatement
+    ;
+
+catchClauseRule
+    : CATCH (OPEN_PAREN (identifierRule | bindingPattern) CLOSE_PAREN)? block # CatchClause
+    ;
+
+finallyClauseRule
+    : FINALLY block                                                     # FinallyClause
     ;
 
 
-tryStatement
-    : TRY block (catchClause finallyClause? | finallyClause)
+// =====================================================================
+// الشخص الثاني: القيم وهياكل البيانات والتفكيك والتصريحات
+// =====================================================================
+
+literalRule
+    : (INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER
+      | BIGINT | STRING | BOOLEAN | NULL | REGEX)                       # Literal
     ;
 
-catchClause
-    : CATCH (OPEN_PAREN (identifier | bindingPattern) CLOSE_PAREN)? block
+moduleSource
+    : STRING                                                            # ModuleSourceLiteral
     ;
 
-finallyClause
-    : FINALLY block
+templateLiteralRule
+    : TEMPLATE_START templatePart* TEMPLATE_END                         # TemplateLiteral
     ;
 
-
-
-literal
-    : INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER
-    | BIGINT | STRING | BOOLEAN | NULL | REGEX
+templatePart
+    : TEMPLATE_CHUNK                                                    # TemplateChunkPart
+    | TEMPLATE_EXPR_START expression CLOSE_BRACE                        # TemplateExprPart
     ;
 
-templateLiteral
-    : TEMPLATE_START
-      (TEMPLATE_CHUNK | TEMPLATE_EXPR_START expression CLOSE_BRACE)*
-      TEMPLATE_END
+spreadElementRule
+    : ELLIPSIS expression                                               # SpreadElement
     ;
-
 
 arrayLiteral
-    : OPEN_BRACKET (arrayElement? COMMA)* arrayElement? CLOSE_BRACKET
+    : OPEN_BRACKET arraySlot* arrayElement? CLOSE_BRACKET               # ArrayExpression
+    ;
+
+arraySlot
+    : arrayElement? COMMA                                               # ArrayElementSlot
     ;
 
 arrayElement
-    : ELLIPSIS? expression
+    : spreadElementRule                                                 # SpreadArrayElem
+    | expression                                                        # NormalArrayElem
     ;
-
 
 objectLiteral
     : OPEN_BRACE (propertyDefinition (COMMA propertyDefinition)* COMMA?)? CLOSE_BRACE
+        # ObjectExpression
     ;
 
 propertyDefinition
-    : propertyName COLON expression
-    | methodDefinition
-    | identifier
-    | ELLIPSIS expression
+    : propertyName COLON expression                                     # KeyValueProperty
+    | methodDefinition                                                  # MethodProperty
+    | identifierRule                                                    # ShorthandProperty
+    | spreadElementRule                                                 # SpreadProperty
     ;
 
 propertyName
-    : identifier | reservedWord | STRING
-    | INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER | BIGINT
-    | BOOLEAN | NULL
-    | OPEN_BRACKET expression CLOSE_BRACKET
+    : identifierRule                                                    # IdentifierPropertyName
+    | reservedWord                                                      # ReservedPropertyName
+    | (STRING | INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER
+      | BINARY_NUMBER | BIGINT | BOOLEAN | NULL)                        # LiteralPropertyName
+    | OPEN_BRACKET expression CLOSE_BRACKET                             # ComputedPropertyName
     ;
 
 reservedWord
@@ -186,242 +206,262 @@ reservedWord
     | VAR | VOID | WHILE | AWAIT | DEBUGGER | ENUM | WITH | YIELD | LET
     ;
 
-
 bindingPattern
-    : OPEN_BRACKET (bindingDefault? COMMA)* (bindingDefault | restParameter)? CLOSE_BRACKET
+    : OPEN_BRACKET bindingSlot* (bindingDefault | restParameterRule)? CLOSE_BRACKET
+        # ArrayPattern
     | OPEN_BRACE (objectRest | bindingProperty (COMMA bindingProperty)* (COMMA objectRest?)?)? CLOSE_BRACE
+        # ObjectPattern
+    ;
+
+bindingSlot
+    : bindingDefault? COMMA                                             # BindingElementSlot
     ;
 
 bindingDefault
-    : bindingElement (ASSIGN expression)?
+    : bindingElement (ASSIGN expression)?                               # BindingDefaultElem
     ;
 
 bindingProperty
-    : propertyName COLON bindingDefault
-    | identifier (ASSIGN expression)?
+    : propertyName COLON bindingDefault                                 # KeyValueBindingProperty
+    | identifierRule (ASSIGN expression)?                               # ShorthandBindingProperty
     ;
 
 objectRest
-    : ELLIPSIS identifier
+    : ELLIPSIS identifierRule                                           # ObjectRestElem
     ;
 
-
 variableStatement
-    : (VAR | LET) variableDeclaration (COMMA variableDeclaration)* eos
-    | CONST constDeclaration (COMMA constDeclaration)* eos
+    : kind=(VAR | LET) variableDeclaration (COMMA variableDeclaration)* eos
+        # VarLetDeclaration
+    | kind=CONST constDeclaration (COMMA constDeclaration)* eos
+        # ConstVariableDeclaration
     ;
 
 variableDeclaration
-    : identifier (ASSIGN expression)?
-    | bindingPattern ASSIGN expression
+    : identifierRule (ASSIGN expression)?                               # IdVariableDeclarator
+    | bindingPattern ASSIGN expression                                  # PatternVariableDeclarator
     ;
 
 constDeclaration
-    : (identifier | bindingPattern) ASSIGN expression
+    : (identifierRule | bindingPattern) ASSIGN expression               # ConstVariableDeclarator
     ;
 
 
+// =====================================================================
+// الشخص الرابع: المعرّفات والتوابع بكل أشكالها
+// =====================================================================
 
-identifier
-    : IDENTIFIER
-    | {_input.LA(2) != FUNCTION}? ASYNC
-    | OF
-    | STATIC
-    | GET
-    | SET
-    | FROM
-    | AS
+identifierRule
+    : IDENTIFIER                                                        # Identifier
+    | {_input.LA(2) != FUNCTION}? ASYNC                                 # Identifier
+    | OF                                                                # Identifier
+    | STATIC                                                            # Identifier
+    | GET                                                               # Identifier
+    | SET                                                               # Identifier
+    | FROM                                                              # Identifier
+    | AS                                                                # Identifier
     ;
 
 formalParameters
-    : OPEN_PAREN CLOSE_PAREN
-    | OPEN_PAREN restParameter CLOSE_PAREN
-    | OPEN_PAREN parameter (COMMA parameter)* (COMMA restParameter | COMMA)? CLOSE_PAREN
+    : OPEN_PAREN CLOSE_PAREN                                            # EmptyFormalParams
+    | OPEN_PAREN restParameterRule CLOSE_PAREN                          # RestOnlyFormalParams
+    | OPEN_PAREN parameter (COMMA parameter)* (COMMA restParameterRule | COMMA)? CLOSE_PAREN
+        # ListFormalParams
     ;
 
 parameter
-    : bindingElement (ASSIGN expression)?
+    : bindingDefault                                                    # FormalParameter
     ;
 
 bindingElement
-    : identifier
-    | bindingPattern
+    : identifierRule                                                    # IdBindingElement
+    | bindingPattern                                                    # PatternBindingElement
     ;
 
-restParameter
-    : ELLIPSIS bindingElement
+restParameterRule
+    : ELLIPSIS bindingElement                                           # RestElement
     ;
 
 functionBody
-    : OPEN_BRACE statement* CLOSE_BRACE
+    : block                                                             # FunctionBlockBody
     ;
 
-functionDeclaration
-    : ASYNC? FUNCTION MULTIPLY? identifier formalParameters functionBody
+functionDeclarationRule
+    : ASYNC? FUNCTION MULTIPLY? identifierRule formalParameters functionBody
+        # FunctionDeclaration
     ;
 
-functionExpression
-    : ASYNC? FUNCTION MULTIPLY? identifier? formalParameters functionBody
+functionExpressionRule
+    : ASYNC? FUNCTION MULTIPLY? identifierRule? formalParameters functionBody
+        # FunctionExpression
     ;
 
 arrowFunction
     : {_input.LA(1) != ASYNC || _input.LA(2) != FUNCTION}?
-      ASYNC? arrowParameters ARROW (functionBody | expression)
+      ASYNC? arrowParameters ARROW (functionBody | expression)          # ArrowFunctionExpression
     ;
 
 arrowParameters
-    : formalParameters
-    | identifier
+    : formalParameters                                                  # ParenArrowParams
+    | identifierRule                                                    # SingleIdArrowParam
     ;
+
+
+// =====================================================================
+// الشخص الخامس: الصفوف والوحدات (Classes & Modules)
+// =====================================================================
 
 methodDefinition
     : ASYNC? MULTIPLY? (propertyName | PRIVATE_IDENTIFIER) formalParameters functionBody
+        # RegularMethodDef
     | GET (propertyName | PRIVATE_IDENTIFIER) OPEN_PAREN CLOSE_PAREN functionBody
+        # GetterMethodDef
     | SET (propertyName | PRIVATE_IDENTIFIER) OPEN_PAREN bindingElement CLOSE_PAREN functionBody
+        # SetterMethodDef
     ;
 
-
-
-classDeclaration
-    : CLASS identifier (EXTENDS expression)? classBody
+classDeclarationRule
+    : CLASS identifierRule (EXTENDS superClass=expression)? classBodyRule
+        # ClassDeclaration
     ;
 
-classExpression
-    : CLASS identifier? (EXTENDS expression)? classBody
+classExpressionRule
+    : CLASS identifierRule? (EXTENDS superClass=expression)? classBodyRule
+        # ClassExpression
     ;
 
-classBody
-    : OPEN_BRACE classElement* CLOSE_BRACE
+classBodyRule
+    : OPEN_BRACE classElement* CLOSE_BRACE                              # ClassBody
     ;
 
 classElement
-    : STATIC? methodDefinition
+    : STATIC? methodDefinition                                          # ClassMethodElem
     | STATIC? (propertyName | PRIVATE_IDENTIFIER) (ASSIGN expression)? SEMI_COLON?
-    | STATIC block
-    | SEMI_COLON
+        # ClassFieldElem
+    | STATIC block                                                      # ClassStaticBlockElem
+    | SEMI_COLON                                                        # ClassEmptyElem
     ;
 
 importStatement
-    : IMPORT importClause FROM STRING SEMI_COLON?
-    | IMPORT STRING SEMI_COLON?
+    : IMPORT importClause FROM source=moduleSource SEMI_COLON?          # ImportDeclaration
+    | IMPORT source=moduleSource SEMI_COLON?                            # SideEffectImportDeclaration
     ;
 
 importClause
-    : identifier (COMMA (nameSpaceImport | namedImports))?
-    | nameSpaceImport
-    | namedImports
+    : identifierRule (COMMA (nameSpaceImport | namedImports))?          # DefaultImportClause
+    | nameSpaceImport                                                   # NamespaceOnlyImportClause
+    | namedImports                                                      # NamedOnlyImportClause
     ;
 
 nameSpaceImport
-    : MULTIPLY AS identifier
+    : MULTIPLY AS identifierRule                                        # ImportNamespaceSpecifier
     ;
 
 namedImports
-    : OPEN_BRACE (importSpecifier (COMMA importSpecifier)* COMMA?)? CLOSE_BRACE
+    : OPEN_BRACE (importSpecifierRule (COMMA importSpecifierRule)* COMMA?)? CLOSE_BRACE
+        # NamedImportsList
     ;
 
-importSpecifier
-    : identifier (AS identifier)?
+importSpecifierRule
+    : imported=identifierRule (AS local=identifierRule)?                # ImportSpecifier
     ;
 
 exportStatement
-    : EXPORT DEFAULT (functionDeclaration | classDeclaration | expression SEMI_COLON?)
-    | EXPORT (variableStatement | functionDeclaration | classDeclaration)
-    | EXPORT MULTIPLY (AS identifier)? FROM STRING SEMI_COLON?
-    | EXPORT namedExports (FROM STRING)? SEMI_COLON?
+    : EXPORT DEFAULT (functionDeclarationRule | classDeclarationRule | expression SEMI_COLON?)
+        # ExportDefaultDeclaration
+    | EXPORT (variableStatement | functionDeclarationRule | classDeclarationRule)
+        # ExportDeclDeclaration
+    | EXPORT MULTIPLY (AS exported=identifierRule)? FROM source=moduleSource SEMI_COLON?
+        # ExportAllDeclaration
+    | EXPORT namedExports (FROM source=moduleSource)? SEMI_COLON?       # ExportNamedListDeclaration
     ;
 
 namedExports
-    : OPEN_BRACE (exportSpecifier (COMMA exportSpecifier)* COMMA?)? CLOSE_BRACE
+    : OPEN_BRACE (exportSpecifierRule (COMMA exportSpecifierRule)* COMMA?)? CLOSE_BRACE
+        # NamedExportsList
     ;
 
-exportSpecifier
-    : identifier (AS identifier)?
+exportSpecifierRule
+    : local=identifierRule (AS exported=identifierRule)?                # ExportSpecifier
     ;
 
 
+// =====================================================================
+// الشخص الأول: التعابير والأولويات (Expressions & Precedence)
+// =====================================================================
 
 expression
-    // ---- المستوى 1: الوصول والفهرسة والاستدعاء و new (الأعلى أولوية) ----
-    : expression DOT memberName
-    | expression OPTIONAL_CHAINING memberName
-    | expression OPTIONAL_CHAINING OPEN_BRACKET expression CLOSE_BRACKET
-    | expression OPEN_BRACKET expression CLOSE_BRACKET
-    | expression templateLiteral
-    | NEW newCallee arguments?
-    | expression OPTIONAL_CHAINING arguments
-    | expression arguments
-    // ---- المستوى 2: اللاحقة ----
-    | expression (INCREMENT | DECREMENT)
-    // ---- المستوى 3: الأحادية (يمين) ----
-    | (NOT | BIT_NOT | PLUS | MINUS | INCREMENT | DECREMENT | TYPEOF | VOID | DELETE | AWAIT) expression
-    // ---- المستوى 4: الأس (يمين) ----
-    |<assoc=right> expression EXPONENTIATION expression
-    // ---- المستوى 5: الضرب والقسمة والباقي ----
-    | expression (MULTIPLY | DIVIDE | MOD) expression
-    // ---- المستوى 6: الجمع والطرح ----
-    | expression (PLUS | MINUS) expression
-    // ---- المستوى 7: الإزاحة ثم المقارنة ----
-    | expression (SHL | SHR | USHR) expression
-    | expression (LT | GT | LE | GE | INSTANCEOF | IN) expression
-    // ---- المستوى 8: المساواة ----
-    | expression (EQUALS | NOT_EQUALS | STRICT_EQUALS | STRICT_NOT_EQUALS) expression
-    // ---- المستوى 9: البتّية ثم && ----
-    | expression BIT_AND expression
-    | expression BIT_XOR expression
-    | expression BIT_OR expression
-    | expression AND expression
-    // ---- المستوى 10: || و ?? ----
-    | expression (OR | NULLISH_COALESCING) expression
-    // ---- المستوى 11: الشرط الثلاثي (يمين) ----
-    |<assoc=right> expression QUESTION expression COLON expression
-    // ---- المستوى 12: الإسناد (يمين) ----
-    |<assoc=right> expression assignmentOperator expression
-    // ---- تنسيق مع الشخص الرابع ----
-    | YIELD MULTIPLY? expression?
+    : obj=expression DOT memberName                                     # DotMemberExpression
+    | obj=expression OPTIONAL_CHAINING memberName                       # OptionalDotMemberExpression
+    | obj=expression OPTIONAL_CHAINING OPEN_BRACKET prop=expression CLOSE_BRACKET
+        # OptionalBracketMemberExpression
+    | obj=expression OPEN_BRACKET prop=expression CLOSE_BRACKET         # BracketMemberExpression
+    | tag=expression quasi=templateLiteralRule                          # TaggedTemplateExpression
+    | NEW newCallee arguments?                                          # NewExpression
+    | callee=expression OPTIONAL_CHAINING arguments                     # OptionalCallExpression
+    | callee=expression arguments                                       # CallExpression
+    | arg=expression op=(INCREMENT | DECREMENT)                         # PostfixUpdateExpression
+    | op=(NOT | BIT_NOT | PLUS | MINUS | INCREMENT | DECREMENT | TYPEOF | VOID | DELETE | AWAIT) arg=expression
+        # PrefixExpression
+    |<assoc=right> left=expression op=EXPONENTIATION right=expression   # BinaryExpression
+    | left=expression op=(MULTIPLY | DIVIDE | MOD) right=expression     # BinaryExpression
+    | left=expression op=(PLUS | MINUS) right=expression                # BinaryExpression
+    | left=expression op=(SHL | SHR | USHR) right=expression            # BinaryExpression
+    | left=expression op=(LT | GT | LE | GE | INSTANCEOF | IN) right=expression
+        # BinaryExpression
+    | left=expression op=(EQUALS | NOT_EQUALS | STRICT_EQUALS | STRICT_NOT_EQUALS) right=expression
+        # BinaryExpression
+    | left=expression op=BIT_AND right=expression                       # BinaryExpression
+    | left=expression op=BIT_XOR right=expression                       # BinaryExpression
+    | left=expression op=BIT_OR right=expression                        # BinaryExpression
+    | left=expression op=AND right=expression                           # LogicalExpression
+    | left=expression op=(OR | NULLISH_COALESCING) right=expression     # LogicalExpression
+    |<assoc=right> test=expression QUESTION consequent=expression COLON alternate=expression
+        # ConditionalExpression
+    |<assoc=right> left=expression assignmentOperator right=expression  # AssignmentExpression
+    | YIELD MULTIPLY? arg=expression?                                   # YieldExpression
     | {_input.LA(1) != FUNCTION && (_input.LA(1) != ASYNC || _input.LA(2) != FUNCTION)}? arrowFunction
-    // ---- الأساس ----
-    | primaryExpression
+        # ArrowExpr
+    | primaryExpression                                                 # PrimaryExpr
     ;
-
 
 newCallee
-    : newCallee DOT memberName
-    | newCallee OPEN_BRACKET expression CLOSE_BRACKET
-    | NEW newCallee arguments?
-    | primaryExpression
+    : newCallee DOT memberName                                          # NewCalleeDot
+    | newCallee OPEN_BRACKET expression CLOSE_BRACKET                   # NewCalleeBracket
+    | NEW newCallee arguments?                                          # NewCalleeNestedNew
+    | primaryExpression                                                 # NewCalleePrimary
     ;
 
-
 memberName
-    : identifier
-    | PRIVATE_IDENTIFIER
-    | BREAK | CASE | CATCH | CLASS | CONST | CONTINUE | DEFAULT | DELETE | DO
-    | ELSE | EXPORT | EXTENDS | FINALLY | FOR | FUNCTION | IF | IMPORT | IN
-    | INSTANCEOF | NEW | RETURN | SUPER | SWITCH | THIS | THROW | TRY | TYPEOF
-    | VAR | VOID | WHILE | AWAIT | DEBUGGER | ENUM | WITH | YIELD | LET
-    | BOOLEAN | NULL
+    : identifierRule                                                    # IdentMemberName
+    | PRIVATE_IDENTIFIER                                                # PrivateMemberName
+    | (BREAK | CASE | CATCH | CLASS | CONST | CONTINUE | DEFAULT | DELETE | DO
+      | ELSE | EXPORT | EXTENDS | FINALLY | FOR | FUNCTION | IF | IMPORT | IN
+      | INSTANCEOF | NEW | RETURN | SUPER | SWITCH | THIS | THROW | TRY | TYPEOF
+      | VAR | VOID | WHILE | AWAIT | DEBUGGER | ENUM | WITH | YIELD | LET
+      | BOOLEAN | NULL)                                                 # KeywordMemberName
     ;
 
 primaryExpression
-    : THIS
-    | SUPER
-    | identifier
-    | literal
-    | templateLiteral
-    | arrayLiteral
-    | objectLiteral
-    | functionExpression
-    | classExpression
-    | OPEN_PAREN expression (COMMA expression)* CLOSE_PAREN
+    : THIS                                                              # ThisExpression
+    | SUPER                                                             # SuperExpression
+    | identifierRule                                                    # IdentPrimaryExpr
+    | literalRule                                                       # LiteralPrimaryExpr
+    | templateLiteralRule                                               # TemplatePrimaryExpr
+    | arrayLiteral                                                      # ArrayPrimaryExpr
+    | objectLiteral                                                     # ObjectPrimaryExpr
+    | functionExpressionRule                                            # FuncPrimaryExpr
+    | classExpressionRule                                               # ClassPrimaryExpr
+    | OPEN_PAREN expression (COMMA expression)* CLOSE_PAREN             # ParenOrSequenceExpr
     ;
 
 arguments
-    : OPEN_PAREN (argument (COMMA argument)* COMMA?)? CLOSE_PAREN
+    : OPEN_PAREN (argument (COMMA argument)* COMMA?)? CLOSE_PAREN       # ArgumentsList
     ;
 
 argument
-    : ELLIPSIS? expression
+    : spreadElementRule                                                 # SpreadArgument
+    | expression                                                        # NormalArgument
     ;
 
 assignmentOperator

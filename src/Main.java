@@ -1,3 +1,4 @@
+import ast.ASTNode;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -50,17 +51,27 @@ public class Main {
         parser.removeErrorListeners();
         parser.addErrorListener(new CustomErrorListener(false));
 
-        ParseTree tree = parser.program();
+        ParseTree tree = parser.prog();
 
         System.out.println("\n--- Syntax Errors: " + CustomErrorListener.syntaxErrors.size() + " ---");
-        if (CustomErrorListener.syntaxErrors.isEmpty()) {
-            System.out.println("Parsing succeeded! No syntax errors found.");
-            System.out.println("\n--- Parse Tree ---");
-            System.out.println(tree.toStringTree(parser));
-        } else {
+        if (!CustomErrorListener.syntaxErrors.isEmpty()) {
             for (String error : CustomErrorListener.syntaxErrors) {
                 System.out.println(error);
             }
+        } else {
+            System.out.println("No syntax errors found.");
+        }
+
+        if (!CustomErrorListener.lexicalErrors.isEmpty() || !CustomErrorListener.syntaxErrors.isEmpty()) {
+            System.out.println("\nAST construction skipped due to errors.");
+            return;
+        }
+
+        ASTBuilderVisitor visitor = new ASTBuilderVisitor();
+        ASTNode ast = visitor.visit(tree);
+        System.out.println("\n--- Abstract Syntax Tree (AST) ---");
+        if (ast != null) {
+            System.out.println(ast.prettyPrint(""));
         }
     }
 

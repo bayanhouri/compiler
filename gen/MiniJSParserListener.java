@@ -1,4 +1,4 @@
-// Generated from C:/Users/bayan/IdeaProjects/compiler/src/MiniJSParser.g4 by ANTLR 4.13.2
+// Generated from src/MiniJSParser.g4 by ANTLR 4.13.1
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 
 /**
@@ -7,25 +7,29 @@ import org.antlr.v4.runtime.tree.ParseTreeListener;
  */
 public interface MiniJSParserListener extends ParseTreeListener {
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#program}.
+	 * Enter a parse tree produced by the {@code Program}
+	 * labeled alternative in {@link MiniJSParser#prog}.
 	 * @param ctx the parse tree
 	 */
 	void enterProgram(MiniJSParser.ProgramContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#program}.
+	 * Exit a parse tree produced by the {@code Program}
+	 * labeled alternative in {@link MiniJSParser#prog}.
 	 * @param ctx the parse tree
 	 */
 	void exitProgram(MiniJSParser.ProgramContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#block}.
+	 * Enter a parse tree produced by the {@code BlockStatement}
+	 * labeled alternative in {@link MiniJSParser#block}.
 	 * @param ctx the parse tree
 	 */
-	void enterBlock(MiniJSParser.BlockContext ctx);
+	void enterBlockStatement(MiniJSParser.BlockStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#block}.
+	 * Exit a parse tree produced by the {@code BlockStatement}
+	 * labeled alternative in {@link MiniJSParser#block}.
 	 * @param ctx the parse tree
 	 */
-	void exitBlock(MiniJSParser.BlockContext ctx);
+	void exitBlockStatement(MiniJSParser.BlockStatementContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code BlockStmt}
 	 * labeled alternative in {@link MiniJSParser#statement}.
@@ -243,32 +247,38 @@ public interface MiniJSParserListener extends ParseTreeListener {
 	 */
 	void exitDebuggerStmt(MiniJSParser.DebuggerStmtContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#emptyStatement}.
+	 * Enter a parse tree produced by the {@code EmptyStatement}
+	 * labeled alternative in {@link MiniJSParser#emptyStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterEmptyStatement(MiniJSParser.EmptyStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#emptyStatement}.
+	 * Exit a parse tree produced by the {@code EmptyStatement}
+	 * labeled alternative in {@link MiniJSParser#emptyStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitEmptyStatement(MiniJSParser.EmptyStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#labelledStatement}.
+	 * Enter a parse tree produced by the {@code LabeledStatement}
+	 * labeled alternative in {@link MiniJSParser#labelledStatementRule}.
 	 * @param ctx the parse tree
 	 */
-	void enterLabelledStatement(MiniJSParser.LabelledStatementContext ctx);
+	void enterLabeledStatement(MiniJSParser.LabeledStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#labelledStatement}.
+	 * Exit a parse tree produced by the {@code LabeledStatement}
+	 * labeled alternative in {@link MiniJSParser#labelledStatementRule}.
 	 * @param ctx the parse tree
 	 */
-	void exitLabelledStatement(MiniJSParser.LabelledStatementContext ctx);
+	void exitLabeledStatement(MiniJSParser.LabeledStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#expressionStatement}.
+	 * Enter a parse tree produced by the {@code ExpressionStatement}
+	 * labeled alternative in {@link MiniJSParser#expressionStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterExpressionStatement(MiniJSParser.ExpressionStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#expressionStatement}.
+	 * Exit a parse tree produced by the {@code ExpressionStatement}
+	 * labeled alternative in {@link MiniJSParser#expressionStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitExpressionStatement(MiniJSParser.ExpressionStatementContext ctx);
@@ -283,297 +293,509 @@ public interface MiniJSParserListener extends ParseTreeListener {
 	 */
 	void exitEos(MiniJSParser.EosContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#returnStatement}.
+	 * Enter a parse tree produced by the {@code ReturnStatement}
+	 * labeled alternative in {@link MiniJSParser#returnStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterReturnStatement(MiniJSParser.ReturnStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#returnStatement}.
+	 * Exit a parse tree produced by the {@code ReturnStatement}
+	 * labeled alternative in {@link MiniJSParser#returnStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitReturnStatement(MiniJSParser.ReturnStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#throwStatement}.
+	 * Enter a parse tree produced by the {@code ThrowStatement}
+	 * labeled alternative in {@link MiniJSParser#throwStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterThrowStatement(MiniJSParser.ThrowStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#throwStatement}.
+	 * Exit a parse tree produced by the {@code ThrowStatement}
+	 * labeled alternative in {@link MiniJSParser#throwStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitThrowStatement(MiniJSParser.ThrowStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#breakStatement}.
+	 * Enter a parse tree produced by the {@code BreakStatement}
+	 * labeled alternative in {@link MiniJSParser#breakStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterBreakStatement(MiniJSParser.BreakStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#breakStatement}.
+	 * Exit a parse tree produced by the {@code BreakStatement}
+	 * labeled alternative in {@link MiniJSParser#breakStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitBreakStatement(MiniJSParser.BreakStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#continueStatement}.
+	 * Enter a parse tree produced by the {@code ContinueStatement}
+	 * labeled alternative in {@link MiniJSParser#continueStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterContinueStatement(MiniJSParser.ContinueStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#continueStatement}.
+	 * Exit a parse tree produced by the {@code ContinueStatement}
+	 * labeled alternative in {@link MiniJSParser#continueStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitContinueStatement(MiniJSParser.ContinueStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#debuggerStatement}.
+	 * Enter a parse tree produced by the {@code DebuggerStatement}
+	 * labeled alternative in {@link MiniJSParser#debuggerStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterDebuggerStatement(MiniJSParser.DebuggerStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#debuggerStatement}.
+	 * Exit a parse tree produced by the {@code DebuggerStatement}
+	 * labeled alternative in {@link MiniJSParser#debuggerStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitDebuggerStatement(MiniJSParser.DebuggerStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#ifStatement}.
+	 * Enter a parse tree produced by the {@code IfStatement}
+	 * labeled alternative in {@link MiniJSParser#ifStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterIfStatement(MiniJSParser.IfStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#ifStatement}.
+	 * Exit a parse tree produced by the {@code IfStatement}
+	 * labeled alternative in {@link MiniJSParser#ifStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitIfStatement(MiniJSParser.IfStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#switchStatement}.
+	 * Enter a parse tree produced by the {@code SwitchStatement}
+	 * labeled alternative in {@link MiniJSParser#switchStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterSwitchStatement(MiniJSParser.SwitchStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#switchStatement}.
+	 * Exit a parse tree produced by the {@code SwitchStatement}
+	 * labeled alternative in {@link MiniJSParser#switchStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitSwitchStatement(MiniJSParser.SwitchStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#caseBlock}.
+	 * Enter a parse tree produced by the {@code SwitchCaseBlock}
+	 * labeled alternative in {@link MiniJSParser#caseBlock}.
 	 * @param ctx the parse tree
 	 */
-	void enterCaseBlock(MiniJSParser.CaseBlockContext ctx);
+	void enterSwitchCaseBlock(MiniJSParser.SwitchCaseBlockContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#caseBlock}.
+	 * Exit a parse tree produced by the {@code SwitchCaseBlock}
+	 * labeled alternative in {@link MiniJSParser#caseBlock}.
 	 * @param ctx the parse tree
 	 */
-	void exitCaseBlock(MiniJSParser.CaseBlockContext ctx);
+	void exitSwitchCaseBlock(MiniJSParser.SwitchCaseBlockContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#caseClause}.
+	 * Enter a parse tree produced by the {@code SwitchCaseClause}
+	 * labeled alternative in {@link MiniJSParser#caseClause}.
 	 * @param ctx the parse tree
 	 */
-	void enterCaseClause(MiniJSParser.CaseClauseContext ctx);
+	void enterSwitchCaseClause(MiniJSParser.SwitchCaseClauseContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#caseClause}.
+	 * Exit a parse tree produced by the {@code SwitchCaseClause}
+	 * labeled alternative in {@link MiniJSParser#caseClause}.
 	 * @param ctx the parse tree
 	 */
-	void exitCaseClause(MiniJSParser.CaseClauseContext ctx);
+	void exitSwitchCaseClause(MiniJSParser.SwitchCaseClauseContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#defaultClause}.
+	 * Enter a parse tree produced by the {@code SwitchDefaultClause}
+	 * labeled alternative in {@link MiniJSParser#defaultClause}.
 	 * @param ctx the parse tree
 	 */
-	void enterDefaultClause(MiniJSParser.DefaultClauseContext ctx);
+	void enterSwitchDefaultClause(MiniJSParser.SwitchDefaultClauseContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#defaultClause}.
+	 * Exit a parse tree produced by the {@code SwitchDefaultClause}
+	 * labeled alternative in {@link MiniJSParser#defaultClause}.
 	 * @param ctx the parse tree
 	 */
-	void exitDefaultClause(MiniJSParser.DefaultClauseContext ctx);
+	void exitSwitchDefaultClause(MiniJSParser.SwitchDefaultClauseContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code DoWhileStmt}
+	 * Enter a parse tree produced by the {@code DoWhileStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterDoWhileStmt(MiniJSParser.DoWhileStmtContext ctx);
+	void enterDoWhileStatement(MiniJSParser.DoWhileStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code DoWhileStmt}
+	 * Exit a parse tree produced by the {@code DoWhileStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitDoWhileStmt(MiniJSParser.DoWhileStmtContext ctx);
+	void exitDoWhileStatement(MiniJSParser.DoWhileStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code WhileStmt}
+	 * Enter a parse tree produced by the {@code WhileStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterWhileStmt(MiniJSParser.WhileStmtContext ctx);
+	void enterWhileStatement(MiniJSParser.WhileStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code WhileStmt}
+	 * Exit a parse tree produced by the {@code WhileStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitWhileStmt(MiniJSParser.WhileStmtContext ctx);
+	void exitWhileStatement(MiniJSParser.WhileStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code ForStmt}
+	 * Enter a parse tree produced by the {@code ForStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterForStmt(MiniJSParser.ForStmtContext ctx);
+	void enterForStatement(MiniJSParser.ForStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code ForStmt}
+	 * Exit a parse tree produced by the {@code ForStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitForStmt(MiniJSParser.ForStmtContext ctx);
+	void exitForStatement(MiniJSParser.ForStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code ForInStmt}
+	 * Enter a parse tree produced by the {@code ForInStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterForInStmt(MiniJSParser.ForInStmtContext ctx);
+	void enterForInStatement(MiniJSParser.ForInStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code ForInStmt}
+	 * Exit a parse tree produced by the {@code ForInStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitForInStmt(MiniJSParser.ForInStmtContext ctx);
+	void exitForInStatement(MiniJSParser.ForInStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code ForOfStmt}
+	 * Enter a parse tree produced by the {@code ForOfStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterForOfStmt(MiniJSParser.ForOfStmtContext ctx);
+	void enterForOfStatement(MiniJSParser.ForOfStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code ForOfStmt}
+	 * Exit a parse tree produced by the {@code ForOfStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitForOfStmt(MiniJSParser.ForOfStmtContext ctx);
+	void exitForOfStatement(MiniJSParser.ForOfStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code ForAwaitOfStmt}
+	 * Enter a parse tree produced by the {@code ForAwaitOfStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterForAwaitOfStmt(MiniJSParser.ForAwaitOfStmtContext ctx);
+	void enterForAwaitOfStatement(MiniJSParser.ForAwaitOfStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code ForAwaitOfStmt}
+	 * Exit a parse tree produced by the {@code ForAwaitOfStatement}
 	 * labeled alternative in {@link MiniJSParser#iterationStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitForAwaitOfStmt(MiniJSParser.ForAwaitOfStmtContext ctx);
+	void exitForAwaitOfStatement(MiniJSParser.ForAwaitOfStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#forInit}.
+	 * Enter a parse tree produced by the {@code ForInitVar}
+	 * labeled alternative in {@link MiniJSParser#forInit}.
 	 * @param ctx the parse tree
 	 */
-	void enterForInit(MiniJSParser.ForInitContext ctx);
+	void enterForInitVar(MiniJSParser.ForInitVarContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#forInit}.
+	 * Exit a parse tree produced by the {@code ForInitVar}
+	 * labeled alternative in {@link MiniJSParser#forInit}.
 	 * @param ctx the parse tree
 	 */
-	void exitForInit(MiniJSParser.ForInitContext ctx);
+	void exitForInitVar(MiniJSParser.ForInitVarContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#forEachTarget}.
+	 * Enter a parse tree produced by the {@code ForInitExpr}
+	 * labeled alternative in {@link MiniJSParser#forInit}.
 	 * @param ctx the parse tree
 	 */
-	void enterForEachTarget(MiniJSParser.ForEachTargetContext ctx);
+	void enterForInitExpr(MiniJSParser.ForInitExprContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#forEachTarget}.
+	 * Exit a parse tree produced by the {@code ForInitExpr}
+	 * labeled alternative in {@link MiniJSParser#forInit}.
 	 * @param ctx the parse tree
 	 */
-	void exitForEachTarget(MiniJSParser.ForEachTargetContext ctx);
+	void exitForInitExpr(MiniJSParser.ForInitExprContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#tryStatement}.
+	 * Enter a parse tree produced by the {@code ForEachVarDecl}
+	 * labeled alternative in {@link MiniJSParser#forEachTarget}.
+	 * @param ctx the parse tree
+	 */
+	void enterForEachVarDecl(MiniJSParser.ForEachVarDeclContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForEachVarDecl}
+	 * labeled alternative in {@link MiniJSParser#forEachTarget}.
+	 * @param ctx the parse tree
+	 */
+	void exitForEachVarDecl(MiniJSParser.ForEachVarDeclContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForEachExpr}
+	 * labeled alternative in {@link MiniJSParser#forEachTarget}.
+	 * @param ctx the parse tree
+	 */
+	void enterForEachExpr(MiniJSParser.ForEachExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForEachExpr}
+	 * labeled alternative in {@link MiniJSParser#forEachTarget}.
+	 * @param ctx the parse tree
+	 */
+	void exitForEachExpr(MiniJSParser.ForEachExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code TryStatement}
+	 * labeled alternative in {@link MiniJSParser#tryStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterTryStatement(MiniJSParser.TryStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#tryStatement}.
+	 * Exit a parse tree produced by the {@code TryStatement}
+	 * labeled alternative in {@link MiniJSParser#tryStatementRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitTryStatement(MiniJSParser.TryStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#catchClause}.
+	 * Enter a parse tree produced by the {@code CatchClause}
+	 * labeled alternative in {@link MiniJSParser#catchClauseRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterCatchClause(MiniJSParser.CatchClauseContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#catchClause}.
+	 * Exit a parse tree produced by the {@code CatchClause}
+	 * labeled alternative in {@link MiniJSParser#catchClauseRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitCatchClause(MiniJSParser.CatchClauseContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#finallyClause}.
+	 * Enter a parse tree produced by the {@code FinallyClause}
+	 * labeled alternative in {@link MiniJSParser#finallyClauseRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterFinallyClause(MiniJSParser.FinallyClauseContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#finallyClause}.
+	 * Exit a parse tree produced by the {@code FinallyClause}
+	 * labeled alternative in {@link MiniJSParser#finallyClauseRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitFinallyClause(MiniJSParser.FinallyClauseContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#literal}.
+	 * Enter a parse tree produced by the {@code Literal}
+	 * labeled alternative in {@link MiniJSParser#literalRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterLiteral(MiniJSParser.LiteralContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#literal}.
+	 * Exit a parse tree produced by the {@code Literal}
+	 * labeled alternative in {@link MiniJSParser#literalRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitLiteral(MiniJSParser.LiteralContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#templateLiteral}.
+	 * Enter a parse tree produced by the {@code ModuleSourceLiteral}
+	 * labeled alternative in {@link MiniJSParser#moduleSource}.
+	 * @param ctx the parse tree
+	 */
+	void enterModuleSourceLiteral(MiniJSParser.ModuleSourceLiteralContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ModuleSourceLiteral}
+	 * labeled alternative in {@link MiniJSParser#moduleSource}.
+	 * @param ctx the parse tree
+	 */
+	void exitModuleSourceLiteral(MiniJSParser.ModuleSourceLiteralContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code TemplateLiteral}
+	 * labeled alternative in {@link MiniJSParser#templateLiteralRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterTemplateLiteral(MiniJSParser.TemplateLiteralContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#templateLiteral}.
+	 * Exit a parse tree produced by the {@code TemplateLiteral}
+	 * labeled alternative in {@link MiniJSParser#templateLiteralRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitTemplateLiteral(MiniJSParser.TemplateLiteralContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#arrayLiteral}.
+	 * Enter a parse tree produced by the {@code TemplateChunkPart}
+	 * labeled alternative in {@link MiniJSParser#templatePart}.
 	 * @param ctx the parse tree
 	 */
-	void enterArrayLiteral(MiniJSParser.ArrayLiteralContext ctx);
+	void enterTemplateChunkPart(MiniJSParser.TemplateChunkPartContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#arrayLiteral}.
+	 * Exit a parse tree produced by the {@code TemplateChunkPart}
+	 * labeled alternative in {@link MiniJSParser#templatePart}.
 	 * @param ctx the parse tree
 	 */
-	void exitArrayLiteral(MiniJSParser.ArrayLiteralContext ctx);
+	void exitTemplateChunkPart(MiniJSParser.TemplateChunkPartContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#arrayElement}.
+	 * Enter a parse tree produced by the {@code TemplateExprPart}
+	 * labeled alternative in {@link MiniJSParser#templatePart}.
 	 * @param ctx the parse tree
 	 */
-	void enterArrayElement(MiniJSParser.ArrayElementContext ctx);
+	void enterTemplateExprPart(MiniJSParser.TemplateExprPartContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#arrayElement}.
+	 * Exit a parse tree produced by the {@code TemplateExprPart}
+	 * labeled alternative in {@link MiniJSParser#templatePart}.
 	 * @param ctx the parse tree
 	 */
-	void exitArrayElement(MiniJSParser.ArrayElementContext ctx);
+	void exitTemplateExprPart(MiniJSParser.TemplateExprPartContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#objectLiteral}.
+	 * Enter a parse tree produced by the {@code SpreadElement}
+	 * labeled alternative in {@link MiniJSParser#spreadElementRule}.
 	 * @param ctx the parse tree
 	 */
-	void enterObjectLiteral(MiniJSParser.ObjectLiteralContext ctx);
+	void enterSpreadElement(MiniJSParser.SpreadElementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#objectLiteral}.
+	 * Exit a parse tree produced by the {@code SpreadElement}
+	 * labeled alternative in {@link MiniJSParser#spreadElementRule}.
 	 * @param ctx the parse tree
 	 */
-	void exitObjectLiteral(MiniJSParser.ObjectLiteralContext ctx);
+	void exitSpreadElement(MiniJSParser.SpreadElementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#propertyDefinition}.
+	 * Enter a parse tree produced by the {@code ArrayExpression}
+	 * labeled alternative in {@link MiniJSParser#arrayLiteral}.
 	 * @param ctx the parse tree
 	 */
-	void enterPropertyDefinition(MiniJSParser.PropertyDefinitionContext ctx);
+	void enterArrayExpression(MiniJSParser.ArrayExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#propertyDefinition}.
+	 * Exit a parse tree produced by the {@code ArrayExpression}
+	 * labeled alternative in {@link MiniJSParser#arrayLiteral}.
 	 * @param ctx the parse tree
 	 */
-	void exitPropertyDefinition(MiniJSParser.PropertyDefinitionContext ctx);
+	void exitArrayExpression(MiniJSParser.ArrayExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#propertyName}.
+	 * Enter a parse tree produced by the {@code ArrayElementSlot}
+	 * labeled alternative in {@link MiniJSParser#arraySlot}.
 	 * @param ctx the parse tree
 	 */
-	void enterPropertyName(MiniJSParser.PropertyNameContext ctx);
+	void enterArrayElementSlot(MiniJSParser.ArrayElementSlotContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#propertyName}.
+	 * Exit a parse tree produced by the {@code ArrayElementSlot}
+	 * labeled alternative in {@link MiniJSParser#arraySlot}.
 	 * @param ctx the parse tree
 	 */
-	void exitPropertyName(MiniJSParser.PropertyNameContext ctx);
+	void exitArrayElementSlot(MiniJSParser.ArrayElementSlotContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SpreadArrayElem}
+	 * labeled alternative in {@link MiniJSParser#arrayElement}.
+	 * @param ctx the parse tree
+	 */
+	void enterSpreadArrayElem(MiniJSParser.SpreadArrayElemContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SpreadArrayElem}
+	 * labeled alternative in {@link MiniJSParser#arrayElement}.
+	 * @param ctx the parse tree
+	 */
+	void exitSpreadArrayElem(MiniJSParser.SpreadArrayElemContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NormalArrayElem}
+	 * labeled alternative in {@link MiniJSParser#arrayElement}.
+	 * @param ctx the parse tree
+	 */
+	void enterNormalArrayElem(MiniJSParser.NormalArrayElemContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NormalArrayElem}
+	 * labeled alternative in {@link MiniJSParser#arrayElement}.
+	 * @param ctx the parse tree
+	 */
+	void exitNormalArrayElem(MiniJSParser.NormalArrayElemContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ObjectExpression}
+	 * labeled alternative in {@link MiniJSParser#objectLiteral}.
+	 * @param ctx the parse tree
+	 */
+	void enterObjectExpression(MiniJSParser.ObjectExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ObjectExpression}
+	 * labeled alternative in {@link MiniJSParser#objectLiteral}.
+	 * @param ctx the parse tree
+	 */
+	void exitObjectExpression(MiniJSParser.ObjectExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code KeyValueProperty}
+	 * labeled alternative in {@link MiniJSParser#propertyDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void enterKeyValueProperty(MiniJSParser.KeyValuePropertyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code KeyValueProperty}
+	 * labeled alternative in {@link MiniJSParser#propertyDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void exitKeyValueProperty(MiniJSParser.KeyValuePropertyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code MethodProperty}
+	 * labeled alternative in {@link MiniJSParser#propertyDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void enterMethodProperty(MiniJSParser.MethodPropertyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code MethodProperty}
+	 * labeled alternative in {@link MiniJSParser#propertyDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void exitMethodProperty(MiniJSParser.MethodPropertyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ShorthandProperty}
+	 * labeled alternative in {@link MiniJSParser#propertyDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void enterShorthandProperty(MiniJSParser.ShorthandPropertyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ShorthandProperty}
+	 * labeled alternative in {@link MiniJSParser#propertyDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void exitShorthandProperty(MiniJSParser.ShorthandPropertyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SpreadProperty}
+	 * labeled alternative in {@link MiniJSParser#propertyDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void enterSpreadProperty(MiniJSParser.SpreadPropertyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SpreadProperty}
+	 * labeled alternative in {@link MiniJSParser#propertyDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void exitSpreadProperty(MiniJSParser.SpreadPropertyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code IdentifierPropertyName}
+	 * labeled alternative in {@link MiniJSParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void enterIdentifierPropertyName(MiniJSParser.IdentifierPropertyNameContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code IdentifierPropertyName}
+	 * labeled alternative in {@link MiniJSParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void exitIdentifierPropertyName(MiniJSParser.IdentifierPropertyNameContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ReservedPropertyName}
+	 * labeled alternative in {@link MiniJSParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void enterReservedPropertyName(MiniJSParser.ReservedPropertyNameContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ReservedPropertyName}
+	 * labeled alternative in {@link MiniJSParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void exitReservedPropertyName(MiniJSParser.ReservedPropertyNameContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LiteralPropertyName}
+	 * labeled alternative in {@link MiniJSParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void enterLiteralPropertyName(MiniJSParser.LiteralPropertyNameContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LiteralPropertyName}
+	 * labeled alternative in {@link MiniJSParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void exitLiteralPropertyName(MiniJSParser.LiteralPropertyNameContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ComputedPropertyName}
+	 * labeled alternative in {@link MiniJSParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void enterComputedPropertyName(MiniJSParser.ComputedPropertyNameContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ComputedPropertyName}
+	 * labeled alternative in {@link MiniJSParser#propertyName}.
+	 * @param ctx the parse tree
+	 */
+	void exitComputedPropertyName(MiniJSParser.ComputedPropertyNameContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link MiniJSParser#reservedWord}.
 	 * @param ctx the parse tree
@@ -585,365 +807,1049 @@ public interface MiniJSParserListener extends ParseTreeListener {
 	 */
 	void exitReservedWord(MiniJSParser.ReservedWordContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#bindingPattern}.
+	 * Enter a parse tree produced by the {@code ArrayPattern}
+	 * labeled alternative in {@link MiniJSParser#bindingPattern}.
 	 * @param ctx the parse tree
 	 */
-	void enterBindingPattern(MiniJSParser.BindingPatternContext ctx);
+	void enterArrayPattern(MiniJSParser.ArrayPatternContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#bindingPattern}.
+	 * Exit a parse tree produced by the {@code ArrayPattern}
+	 * labeled alternative in {@link MiniJSParser#bindingPattern}.
 	 * @param ctx the parse tree
 	 */
-	void exitBindingPattern(MiniJSParser.BindingPatternContext ctx);
+	void exitArrayPattern(MiniJSParser.ArrayPatternContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#bindingDefault}.
+	 * Enter a parse tree produced by the {@code ObjectPattern}
+	 * labeled alternative in {@link MiniJSParser#bindingPattern}.
 	 * @param ctx the parse tree
 	 */
-	void enterBindingDefault(MiniJSParser.BindingDefaultContext ctx);
+	void enterObjectPattern(MiniJSParser.ObjectPatternContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#bindingDefault}.
+	 * Exit a parse tree produced by the {@code ObjectPattern}
+	 * labeled alternative in {@link MiniJSParser#bindingPattern}.
 	 * @param ctx the parse tree
 	 */
-	void exitBindingDefault(MiniJSParser.BindingDefaultContext ctx);
+	void exitObjectPattern(MiniJSParser.ObjectPatternContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#bindingProperty}.
+	 * Enter a parse tree produced by the {@code BindingElementSlot}
+	 * labeled alternative in {@link MiniJSParser#bindingSlot}.
 	 * @param ctx the parse tree
 	 */
-	void enterBindingProperty(MiniJSParser.BindingPropertyContext ctx);
+	void enterBindingElementSlot(MiniJSParser.BindingElementSlotContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#bindingProperty}.
+	 * Exit a parse tree produced by the {@code BindingElementSlot}
+	 * labeled alternative in {@link MiniJSParser#bindingSlot}.
 	 * @param ctx the parse tree
 	 */
-	void exitBindingProperty(MiniJSParser.BindingPropertyContext ctx);
+	void exitBindingElementSlot(MiniJSParser.BindingElementSlotContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#objectRest}.
+	 * Enter a parse tree produced by the {@code BindingDefaultElem}
+	 * labeled alternative in {@link MiniJSParser#bindingDefault}.
 	 * @param ctx the parse tree
 	 */
-	void enterObjectRest(MiniJSParser.ObjectRestContext ctx);
+	void enterBindingDefaultElem(MiniJSParser.BindingDefaultElemContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#objectRest}.
+	 * Exit a parse tree produced by the {@code BindingDefaultElem}
+	 * labeled alternative in {@link MiniJSParser#bindingDefault}.
 	 * @param ctx the parse tree
 	 */
-	void exitObjectRest(MiniJSParser.ObjectRestContext ctx);
+	void exitBindingDefaultElem(MiniJSParser.BindingDefaultElemContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#variableStatement}.
+	 * Enter a parse tree produced by the {@code KeyValueBindingProperty}
+	 * labeled alternative in {@link MiniJSParser#bindingProperty}.
 	 * @param ctx the parse tree
 	 */
-	void enterVariableStatement(MiniJSParser.VariableStatementContext ctx);
+	void enterKeyValueBindingProperty(MiniJSParser.KeyValueBindingPropertyContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#variableStatement}.
+	 * Exit a parse tree produced by the {@code KeyValueBindingProperty}
+	 * labeled alternative in {@link MiniJSParser#bindingProperty}.
 	 * @param ctx the parse tree
 	 */
-	void exitVariableStatement(MiniJSParser.VariableStatementContext ctx);
+	void exitKeyValueBindingProperty(MiniJSParser.KeyValueBindingPropertyContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#variableDeclaration}.
+	 * Enter a parse tree produced by the {@code ShorthandBindingProperty}
+	 * labeled alternative in {@link MiniJSParser#bindingProperty}.
 	 * @param ctx the parse tree
 	 */
-	void enterVariableDeclaration(MiniJSParser.VariableDeclarationContext ctx);
+	void enterShorthandBindingProperty(MiniJSParser.ShorthandBindingPropertyContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#variableDeclaration}.
+	 * Exit a parse tree produced by the {@code ShorthandBindingProperty}
+	 * labeled alternative in {@link MiniJSParser#bindingProperty}.
 	 * @param ctx the parse tree
 	 */
-	void exitVariableDeclaration(MiniJSParser.VariableDeclarationContext ctx);
+	void exitShorthandBindingProperty(MiniJSParser.ShorthandBindingPropertyContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#constDeclaration}.
+	 * Enter a parse tree produced by the {@code ObjectRestElem}
+	 * labeled alternative in {@link MiniJSParser#objectRest}.
 	 * @param ctx the parse tree
 	 */
-	void enterConstDeclaration(MiniJSParser.ConstDeclarationContext ctx);
+	void enterObjectRestElem(MiniJSParser.ObjectRestElemContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#constDeclaration}.
+	 * Exit a parse tree produced by the {@code ObjectRestElem}
+	 * labeled alternative in {@link MiniJSParser#objectRest}.
 	 * @param ctx the parse tree
 	 */
-	void exitConstDeclaration(MiniJSParser.ConstDeclarationContext ctx);
+	void exitObjectRestElem(MiniJSParser.ObjectRestElemContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#identifier}.
+	 * Enter a parse tree produced by the {@code VarLetDeclaration}
+	 * labeled alternative in {@link MiniJSParser#variableStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterVarLetDeclaration(MiniJSParser.VarLetDeclarationContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code VarLetDeclaration}
+	 * labeled alternative in {@link MiniJSParser#variableStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitVarLetDeclaration(MiniJSParser.VarLetDeclarationContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ConstVariableDeclaration}
+	 * labeled alternative in {@link MiniJSParser#variableStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterConstVariableDeclaration(MiniJSParser.ConstVariableDeclarationContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ConstVariableDeclaration}
+	 * labeled alternative in {@link MiniJSParser#variableStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitConstVariableDeclaration(MiniJSParser.ConstVariableDeclarationContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code IdVariableDeclarator}
+	 * labeled alternative in {@link MiniJSParser#variableDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void enterIdVariableDeclarator(MiniJSParser.IdVariableDeclaratorContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code IdVariableDeclarator}
+	 * labeled alternative in {@link MiniJSParser#variableDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void exitIdVariableDeclarator(MiniJSParser.IdVariableDeclaratorContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PatternVariableDeclarator}
+	 * labeled alternative in {@link MiniJSParser#variableDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void enterPatternVariableDeclarator(MiniJSParser.PatternVariableDeclaratorContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PatternVariableDeclarator}
+	 * labeled alternative in {@link MiniJSParser#variableDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void exitPatternVariableDeclarator(MiniJSParser.PatternVariableDeclaratorContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ConstVariableDeclarator}
+	 * labeled alternative in {@link MiniJSParser#constDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void enterConstVariableDeclarator(MiniJSParser.ConstVariableDeclaratorContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ConstVariableDeclarator}
+	 * labeled alternative in {@link MiniJSParser#constDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void exitConstVariableDeclarator(MiniJSParser.ConstVariableDeclaratorContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code Identifier}
+	 * labeled alternative in {@link MiniJSParser#identifierRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterIdentifier(MiniJSParser.IdentifierContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#identifier}.
+	 * Exit a parse tree produced by the {@code Identifier}
+	 * labeled alternative in {@link MiniJSParser#identifierRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitIdentifier(MiniJSParser.IdentifierContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#formalParameters}.
+	 * Enter a parse tree produced by the {@code EmptyFormalParams}
+	 * labeled alternative in {@link MiniJSParser#formalParameters}.
 	 * @param ctx the parse tree
 	 */
-	void enterFormalParameters(MiniJSParser.FormalParametersContext ctx);
+	void enterEmptyFormalParams(MiniJSParser.EmptyFormalParamsContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#formalParameters}.
+	 * Exit a parse tree produced by the {@code EmptyFormalParams}
+	 * labeled alternative in {@link MiniJSParser#formalParameters}.
 	 * @param ctx the parse tree
 	 */
-	void exitFormalParameters(MiniJSParser.FormalParametersContext ctx);
+	void exitEmptyFormalParams(MiniJSParser.EmptyFormalParamsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#parameter}.
+	 * Enter a parse tree produced by the {@code RestOnlyFormalParams}
+	 * labeled alternative in {@link MiniJSParser#formalParameters}.
 	 * @param ctx the parse tree
 	 */
-	void enterParameter(MiniJSParser.ParameterContext ctx);
+	void enterRestOnlyFormalParams(MiniJSParser.RestOnlyFormalParamsContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#parameter}.
+	 * Exit a parse tree produced by the {@code RestOnlyFormalParams}
+	 * labeled alternative in {@link MiniJSParser#formalParameters}.
 	 * @param ctx the parse tree
 	 */
-	void exitParameter(MiniJSParser.ParameterContext ctx);
+	void exitRestOnlyFormalParams(MiniJSParser.RestOnlyFormalParamsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#bindingElement}.
+	 * Enter a parse tree produced by the {@code ListFormalParams}
+	 * labeled alternative in {@link MiniJSParser#formalParameters}.
 	 * @param ctx the parse tree
 	 */
-	void enterBindingElement(MiniJSParser.BindingElementContext ctx);
+	void enterListFormalParams(MiniJSParser.ListFormalParamsContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#bindingElement}.
+	 * Exit a parse tree produced by the {@code ListFormalParams}
+	 * labeled alternative in {@link MiniJSParser#formalParameters}.
 	 * @param ctx the parse tree
 	 */
-	void exitBindingElement(MiniJSParser.BindingElementContext ctx);
+	void exitListFormalParams(MiniJSParser.ListFormalParamsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#restParameter}.
+	 * Enter a parse tree produced by the {@code FormalParameter}
+	 * labeled alternative in {@link MiniJSParser#parameter}.
 	 * @param ctx the parse tree
 	 */
-	void enterRestParameter(MiniJSParser.RestParameterContext ctx);
+	void enterFormalParameter(MiniJSParser.FormalParameterContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#restParameter}.
+	 * Exit a parse tree produced by the {@code FormalParameter}
+	 * labeled alternative in {@link MiniJSParser#parameter}.
 	 * @param ctx the parse tree
 	 */
-	void exitRestParameter(MiniJSParser.RestParameterContext ctx);
+	void exitFormalParameter(MiniJSParser.FormalParameterContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#functionBody}.
+	 * Enter a parse tree produced by the {@code IdBindingElement}
+	 * labeled alternative in {@link MiniJSParser#bindingElement}.
 	 * @param ctx the parse tree
 	 */
-	void enterFunctionBody(MiniJSParser.FunctionBodyContext ctx);
+	void enterIdBindingElement(MiniJSParser.IdBindingElementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#functionBody}.
+	 * Exit a parse tree produced by the {@code IdBindingElement}
+	 * labeled alternative in {@link MiniJSParser#bindingElement}.
 	 * @param ctx the parse tree
 	 */
-	void exitFunctionBody(MiniJSParser.FunctionBodyContext ctx);
+	void exitIdBindingElement(MiniJSParser.IdBindingElementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#functionDeclaration}.
+	 * Enter a parse tree produced by the {@code PatternBindingElement}
+	 * labeled alternative in {@link MiniJSParser#bindingElement}.
+	 * @param ctx the parse tree
+	 */
+	void enterPatternBindingElement(MiniJSParser.PatternBindingElementContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PatternBindingElement}
+	 * labeled alternative in {@link MiniJSParser#bindingElement}.
+	 * @param ctx the parse tree
+	 */
+	void exitPatternBindingElement(MiniJSParser.PatternBindingElementContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code RestElement}
+	 * labeled alternative in {@link MiniJSParser#restParameterRule}.
+	 * @param ctx the parse tree
+	 */
+	void enterRestElement(MiniJSParser.RestElementContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code RestElement}
+	 * labeled alternative in {@link MiniJSParser#restParameterRule}.
+	 * @param ctx the parse tree
+	 */
+	void exitRestElement(MiniJSParser.RestElementContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code FunctionBlockBody}
+	 * labeled alternative in {@link MiniJSParser#functionBody}.
+	 * @param ctx the parse tree
+	 */
+	void enterFunctionBlockBody(MiniJSParser.FunctionBlockBodyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code FunctionBlockBody}
+	 * labeled alternative in {@link MiniJSParser#functionBody}.
+	 * @param ctx the parse tree
+	 */
+	void exitFunctionBlockBody(MiniJSParser.FunctionBlockBodyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code FunctionDeclaration}
+	 * labeled alternative in {@link MiniJSParser#functionDeclarationRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterFunctionDeclaration(MiniJSParser.FunctionDeclarationContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#functionDeclaration}.
+	 * Exit a parse tree produced by the {@code FunctionDeclaration}
+	 * labeled alternative in {@link MiniJSParser#functionDeclarationRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitFunctionDeclaration(MiniJSParser.FunctionDeclarationContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#functionExpression}.
+	 * Enter a parse tree produced by the {@code FunctionExpression}
+	 * labeled alternative in {@link MiniJSParser#functionExpressionRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterFunctionExpression(MiniJSParser.FunctionExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#functionExpression}.
+	 * Exit a parse tree produced by the {@code FunctionExpression}
+	 * labeled alternative in {@link MiniJSParser#functionExpressionRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitFunctionExpression(MiniJSParser.FunctionExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#arrowFunction}.
+	 * Enter a parse tree produced by the {@code ArrowFunctionExpression}
+	 * labeled alternative in {@link MiniJSParser#arrowFunction}.
 	 * @param ctx the parse tree
 	 */
-	void enterArrowFunction(MiniJSParser.ArrowFunctionContext ctx);
+	void enterArrowFunctionExpression(MiniJSParser.ArrowFunctionExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#arrowFunction}.
+	 * Exit a parse tree produced by the {@code ArrowFunctionExpression}
+	 * labeled alternative in {@link MiniJSParser#arrowFunction}.
 	 * @param ctx the parse tree
 	 */
-	void exitArrowFunction(MiniJSParser.ArrowFunctionContext ctx);
+	void exitArrowFunctionExpression(MiniJSParser.ArrowFunctionExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#arrowParameters}.
+	 * Enter a parse tree produced by the {@code ParenArrowParams}
+	 * labeled alternative in {@link MiniJSParser#arrowParameters}.
 	 * @param ctx the parse tree
 	 */
-	void enterArrowParameters(MiniJSParser.ArrowParametersContext ctx);
+	void enterParenArrowParams(MiniJSParser.ParenArrowParamsContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#arrowParameters}.
+	 * Exit a parse tree produced by the {@code ParenArrowParams}
+	 * labeled alternative in {@link MiniJSParser#arrowParameters}.
 	 * @param ctx the parse tree
 	 */
-	void exitArrowParameters(MiniJSParser.ArrowParametersContext ctx);
+	void exitParenArrowParams(MiniJSParser.ParenArrowParamsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#methodDefinition}.
+	 * Enter a parse tree produced by the {@code SingleIdArrowParam}
+	 * labeled alternative in {@link MiniJSParser#arrowParameters}.
 	 * @param ctx the parse tree
 	 */
-	void enterMethodDefinition(MiniJSParser.MethodDefinitionContext ctx);
+	void enterSingleIdArrowParam(MiniJSParser.SingleIdArrowParamContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#methodDefinition}.
+	 * Exit a parse tree produced by the {@code SingleIdArrowParam}
+	 * labeled alternative in {@link MiniJSParser#arrowParameters}.
 	 * @param ctx the parse tree
 	 */
-	void exitMethodDefinition(MiniJSParser.MethodDefinitionContext ctx);
+	void exitSingleIdArrowParam(MiniJSParser.SingleIdArrowParamContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#classDeclaration}.
+	 * Enter a parse tree produced by the {@code RegularMethodDef}
+	 * labeled alternative in {@link MiniJSParser#methodDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void enterRegularMethodDef(MiniJSParser.RegularMethodDefContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code RegularMethodDef}
+	 * labeled alternative in {@link MiniJSParser#methodDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void exitRegularMethodDef(MiniJSParser.RegularMethodDefContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code GetterMethodDef}
+	 * labeled alternative in {@link MiniJSParser#methodDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void enterGetterMethodDef(MiniJSParser.GetterMethodDefContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code GetterMethodDef}
+	 * labeled alternative in {@link MiniJSParser#methodDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void exitGetterMethodDef(MiniJSParser.GetterMethodDefContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SetterMethodDef}
+	 * labeled alternative in {@link MiniJSParser#methodDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void enterSetterMethodDef(MiniJSParser.SetterMethodDefContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SetterMethodDef}
+	 * labeled alternative in {@link MiniJSParser#methodDefinition}.
+	 * @param ctx the parse tree
+	 */
+	void exitSetterMethodDef(MiniJSParser.SetterMethodDefContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ClassDeclaration}
+	 * labeled alternative in {@link MiniJSParser#classDeclarationRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterClassDeclaration(MiniJSParser.ClassDeclarationContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#classDeclaration}.
+	 * Exit a parse tree produced by the {@code ClassDeclaration}
+	 * labeled alternative in {@link MiniJSParser#classDeclarationRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitClassDeclaration(MiniJSParser.ClassDeclarationContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#classExpression}.
+	 * Enter a parse tree produced by the {@code ClassExpression}
+	 * labeled alternative in {@link MiniJSParser#classExpressionRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterClassExpression(MiniJSParser.ClassExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#classExpression}.
+	 * Exit a parse tree produced by the {@code ClassExpression}
+	 * labeled alternative in {@link MiniJSParser#classExpressionRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitClassExpression(MiniJSParser.ClassExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#classBody}.
+	 * Enter a parse tree produced by the {@code ClassBody}
+	 * labeled alternative in {@link MiniJSParser#classBodyRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterClassBody(MiniJSParser.ClassBodyContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#classBody}.
+	 * Exit a parse tree produced by the {@code ClassBody}
+	 * labeled alternative in {@link MiniJSParser#classBodyRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitClassBody(MiniJSParser.ClassBodyContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#classElement}.
+	 * Enter a parse tree produced by the {@code ClassMethodElem}
+	 * labeled alternative in {@link MiniJSParser#classElement}.
 	 * @param ctx the parse tree
 	 */
-	void enterClassElement(MiniJSParser.ClassElementContext ctx);
+	void enterClassMethodElem(MiniJSParser.ClassMethodElemContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#classElement}.
+	 * Exit a parse tree produced by the {@code ClassMethodElem}
+	 * labeled alternative in {@link MiniJSParser#classElement}.
 	 * @param ctx the parse tree
 	 */
-	void exitClassElement(MiniJSParser.ClassElementContext ctx);
+	void exitClassMethodElem(MiniJSParser.ClassMethodElemContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#importStatement}.
+	 * Enter a parse tree produced by the {@code ClassFieldElem}
+	 * labeled alternative in {@link MiniJSParser#classElement}.
 	 * @param ctx the parse tree
 	 */
-	void enterImportStatement(MiniJSParser.ImportStatementContext ctx);
+	void enterClassFieldElem(MiniJSParser.ClassFieldElemContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#importStatement}.
+	 * Exit a parse tree produced by the {@code ClassFieldElem}
+	 * labeled alternative in {@link MiniJSParser#classElement}.
 	 * @param ctx the parse tree
 	 */
-	void exitImportStatement(MiniJSParser.ImportStatementContext ctx);
+	void exitClassFieldElem(MiniJSParser.ClassFieldElemContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#importClause}.
+	 * Enter a parse tree produced by the {@code ClassStaticBlockElem}
+	 * labeled alternative in {@link MiniJSParser#classElement}.
 	 * @param ctx the parse tree
 	 */
-	void enterImportClause(MiniJSParser.ImportClauseContext ctx);
+	void enterClassStaticBlockElem(MiniJSParser.ClassStaticBlockElemContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#importClause}.
+	 * Exit a parse tree produced by the {@code ClassStaticBlockElem}
+	 * labeled alternative in {@link MiniJSParser#classElement}.
 	 * @param ctx the parse tree
 	 */
-	void exitImportClause(MiniJSParser.ImportClauseContext ctx);
+	void exitClassStaticBlockElem(MiniJSParser.ClassStaticBlockElemContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#nameSpaceImport}.
+	 * Enter a parse tree produced by the {@code ClassEmptyElem}
+	 * labeled alternative in {@link MiniJSParser#classElement}.
 	 * @param ctx the parse tree
 	 */
-	void enterNameSpaceImport(MiniJSParser.NameSpaceImportContext ctx);
+	void enterClassEmptyElem(MiniJSParser.ClassEmptyElemContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#nameSpaceImport}.
+	 * Exit a parse tree produced by the {@code ClassEmptyElem}
+	 * labeled alternative in {@link MiniJSParser#classElement}.
 	 * @param ctx the parse tree
 	 */
-	void exitNameSpaceImport(MiniJSParser.NameSpaceImportContext ctx);
+	void exitClassEmptyElem(MiniJSParser.ClassEmptyElemContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#namedImports}.
+	 * Enter a parse tree produced by the {@code ImportDeclaration}
+	 * labeled alternative in {@link MiniJSParser#importStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterNamedImports(MiniJSParser.NamedImportsContext ctx);
+	void enterImportDeclaration(MiniJSParser.ImportDeclarationContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#namedImports}.
+	 * Exit a parse tree produced by the {@code ImportDeclaration}
+	 * labeled alternative in {@link MiniJSParser#importStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitNamedImports(MiniJSParser.NamedImportsContext ctx);
+	void exitImportDeclaration(MiniJSParser.ImportDeclarationContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#importSpecifier}.
+	 * Enter a parse tree produced by the {@code SideEffectImportDeclaration}
+	 * labeled alternative in {@link MiniJSParser#importStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterSideEffectImportDeclaration(MiniJSParser.SideEffectImportDeclarationContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SideEffectImportDeclaration}
+	 * labeled alternative in {@link MiniJSParser#importStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitSideEffectImportDeclaration(MiniJSParser.SideEffectImportDeclarationContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code DefaultImportClause}
+	 * labeled alternative in {@link MiniJSParser#importClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterDefaultImportClause(MiniJSParser.DefaultImportClauseContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code DefaultImportClause}
+	 * labeled alternative in {@link MiniJSParser#importClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitDefaultImportClause(MiniJSParser.DefaultImportClauseContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NamespaceOnlyImportClause}
+	 * labeled alternative in {@link MiniJSParser#importClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterNamespaceOnlyImportClause(MiniJSParser.NamespaceOnlyImportClauseContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NamespaceOnlyImportClause}
+	 * labeled alternative in {@link MiniJSParser#importClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitNamespaceOnlyImportClause(MiniJSParser.NamespaceOnlyImportClauseContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NamedOnlyImportClause}
+	 * labeled alternative in {@link MiniJSParser#importClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterNamedOnlyImportClause(MiniJSParser.NamedOnlyImportClauseContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NamedOnlyImportClause}
+	 * labeled alternative in {@link MiniJSParser#importClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitNamedOnlyImportClause(MiniJSParser.NamedOnlyImportClauseContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ImportNamespaceSpecifier}
+	 * labeled alternative in {@link MiniJSParser#nameSpaceImport}.
+	 * @param ctx the parse tree
+	 */
+	void enterImportNamespaceSpecifier(MiniJSParser.ImportNamespaceSpecifierContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ImportNamespaceSpecifier}
+	 * labeled alternative in {@link MiniJSParser#nameSpaceImport}.
+	 * @param ctx the parse tree
+	 */
+	void exitImportNamespaceSpecifier(MiniJSParser.ImportNamespaceSpecifierContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NamedImportsList}
+	 * labeled alternative in {@link MiniJSParser#namedImports}.
+	 * @param ctx the parse tree
+	 */
+	void enterNamedImportsList(MiniJSParser.NamedImportsListContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NamedImportsList}
+	 * labeled alternative in {@link MiniJSParser#namedImports}.
+	 * @param ctx the parse tree
+	 */
+	void exitNamedImportsList(MiniJSParser.NamedImportsListContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ImportSpecifier}
+	 * labeled alternative in {@link MiniJSParser#importSpecifierRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterImportSpecifier(MiniJSParser.ImportSpecifierContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#importSpecifier}.
+	 * Exit a parse tree produced by the {@code ImportSpecifier}
+	 * labeled alternative in {@link MiniJSParser#importSpecifierRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitImportSpecifier(MiniJSParser.ImportSpecifierContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#exportStatement}.
+	 * Enter a parse tree produced by the {@code ExportDefaultDeclaration}
+	 * labeled alternative in {@link MiniJSParser#exportStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterExportStatement(MiniJSParser.ExportStatementContext ctx);
+	void enterExportDefaultDeclaration(MiniJSParser.ExportDefaultDeclarationContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#exportStatement}.
+	 * Exit a parse tree produced by the {@code ExportDefaultDeclaration}
+	 * labeled alternative in {@link MiniJSParser#exportStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitExportStatement(MiniJSParser.ExportStatementContext ctx);
+	void exitExportDefaultDeclaration(MiniJSParser.ExportDefaultDeclarationContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#namedExports}.
+	 * Enter a parse tree produced by the {@code ExportDeclDeclaration}
+	 * labeled alternative in {@link MiniJSParser#exportStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterNamedExports(MiniJSParser.NamedExportsContext ctx);
+	void enterExportDeclDeclaration(MiniJSParser.ExportDeclDeclarationContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#namedExports}.
+	 * Exit a parse tree produced by the {@code ExportDeclDeclaration}
+	 * labeled alternative in {@link MiniJSParser#exportStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitNamedExports(MiniJSParser.NamedExportsContext ctx);
+	void exitExportDeclDeclaration(MiniJSParser.ExportDeclDeclarationContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#exportSpecifier}.
+	 * Enter a parse tree produced by the {@code ExportAllDeclaration}
+	 * labeled alternative in {@link MiniJSParser#exportStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterExportAllDeclaration(MiniJSParser.ExportAllDeclarationContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ExportAllDeclaration}
+	 * labeled alternative in {@link MiniJSParser#exportStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitExportAllDeclaration(MiniJSParser.ExportAllDeclarationContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ExportNamedListDeclaration}
+	 * labeled alternative in {@link MiniJSParser#exportStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterExportNamedListDeclaration(MiniJSParser.ExportNamedListDeclarationContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ExportNamedListDeclaration}
+	 * labeled alternative in {@link MiniJSParser#exportStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitExportNamedListDeclaration(MiniJSParser.ExportNamedListDeclarationContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NamedExportsList}
+	 * labeled alternative in {@link MiniJSParser#namedExports}.
+	 * @param ctx the parse tree
+	 */
+	void enterNamedExportsList(MiniJSParser.NamedExportsListContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NamedExportsList}
+	 * labeled alternative in {@link MiniJSParser#namedExports}.
+	 * @param ctx the parse tree
+	 */
+	void exitNamedExportsList(MiniJSParser.NamedExportsListContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ExportSpecifier}
+	 * labeled alternative in {@link MiniJSParser#exportSpecifierRule}.
 	 * @param ctx the parse tree
 	 */
 	void enterExportSpecifier(MiniJSParser.ExportSpecifierContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#exportSpecifier}.
+	 * Exit a parse tree produced by the {@code ExportSpecifier}
+	 * labeled alternative in {@link MiniJSParser#exportSpecifierRule}.
 	 * @param ctx the parse tree
 	 */
 	void exitExportSpecifier(MiniJSParser.ExportSpecifierContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#expression}.
+	 * Enter a parse tree produced by the {@code YieldExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterExpression(MiniJSParser.ExpressionContext ctx);
+	void enterYieldExpression(MiniJSParser.YieldExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#expression}.
+	 * Exit a parse tree produced by the {@code YieldExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitExpression(MiniJSParser.ExpressionContext ctx);
+	void exitYieldExpression(MiniJSParser.YieldExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#newCallee}.
+	 * Enter a parse tree produced by the {@code DotMemberExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterNewCallee(MiniJSParser.NewCalleeContext ctx);
+	void enterDotMemberExpression(MiniJSParser.DotMemberExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#newCallee}.
+	 * Exit a parse tree produced by the {@code DotMemberExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitNewCallee(MiniJSParser.NewCalleeContext ctx);
+	void exitDotMemberExpression(MiniJSParser.DotMemberExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#memberName}.
+	 * Enter a parse tree produced by the {@code NewExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterMemberName(MiniJSParser.MemberNameContext ctx);
+	void enterNewExpression(MiniJSParser.NewExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#memberName}.
+	 * Exit a parse tree produced by the {@code NewExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitMemberName(MiniJSParser.MemberNameContext ctx);
+	void exitNewExpression(MiniJSParser.NewExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#primaryExpression}.
+	 * Enter a parse tree produced by the {@code ConditionalExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterPrimaryExpression(MiniJSParser.PrimaryExpressionContext ctx);
+	void enterConditionalExpression(MiniJSParser.ConditionalExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#primaryExpression}.
+	 * Exit a parse tree produced by the {@code ConditionalExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitPrimaryExpression(MiniJSParser.PrimaryExpressionContext ctx);
+	void exitConditionalExpression(MiniJSParser.ConditionalExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#arguments}.
+	 * Enter a parse tree produced by the {@code OptionalDotMemberExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterArguments(MiniJSParser.ArgumentsContext ctx);
+	void enterOptionalDotMemberExpression(MiniJSParser.OptionalDotMemberExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#arguments}.
+	 * Exit a parse tree produced by the {@code OptionalDotMemberExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitArguments(MiniJSParser.ArgumentsContext ctx);
+	void exitOptionalDotMemberExpression(MiniJSParser.OptionalDotMemberExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link MiniJSParser#argument}.
+	 * Enter a parse tree produced by the {@code OptionalBracketMemberExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterArgument(MiniJSParser.ArgumentContext ctx);
+	void enterOptionalBracketMemberExpression(MiniJSParser.OptionalBracketMemberExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link MiniJSParser#argument}.
+	 * Exit a parse tree produced by the {@code OptionalBracketMemberExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitArgument(MiniJSParser.ArgumentContext ctx);
+	void exitOptionalBracketMemberExpression(MiniJSParser.OptionalBracketMemberExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PostfixUpdateExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPostfixUpdateExpression(MiniJSParser.PostfixUpdateExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PostfixUpdateExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPostfixUpdateExpression(MiniJSParser.PostfixUpdateExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LogicalExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterLogicalExpression(MiniJSParser.LogicalExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LogicalExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitLogicalExpression(MiniJSParser.LogicalExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code OptionalCallExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterOptionalCallExpression(MiniJSParser.OptionalCallExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code OptionalCallExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitOptionalCallExpression(MiniJSParser.OptionalCallExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code BinaryExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterBinaryExpression(MiniJSParser.BinaryExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code BinaryExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitBinaryExpression(MiniJSParser.BinaryExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code AssignmentExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterAssignmentExpression(MiniJSParser.AssignmentExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code AssignmentExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitAssignmentExpression(MiniJSParser.AssignmentExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code TaggedTemplateExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterTaggedTemplateExpression(MiniJSParser.TaggedTemplateExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code TaggedTemplateExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitTaggedTemplateExpression(MiniJSParser.TaggedTemplateExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PrefixExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPrefixExpression(MiniJSParser.PrefixExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PrefixExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPrefixExpression(MiniJSParser.PrefixExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code BracketMemberExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterBracketMemberExpression(MiniJSParser.BracketMemberExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code BracketMemberExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitBracketMemberExpression(MiniJSParser.BracketMemberExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ArrowExpr}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterArrowExpr(MiniJSParser.ArrowExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ArrowExpr}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitArrowExpr(MiniJSParser.ArrowExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPrimaryExpr(MiniJSParser.PrimaryExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPrimaryExpr(MiniJSParser.PrimaryExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code CallExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterCallExpression(MiniJSParser.CallExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code CallExpression}
+	 * labeled alternative in {@link MiniJSParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitCallExpression(MiniJSParser.CallExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NewCalleeBracket}
+	 * labeled alternative in {@link MiniJSParser#newCallee}.
+	 * @param ctx the parse tree
+	 */
+	void enterNewCalleeBracket(MiniJSParser.NewCalleeBracketContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NewCalleeBracket}
+	 * labeled alternative in {@link MiniJSParser#newCallee}.
+	 * @param ctx the parse tree
+	 */
+	void exitNewCalleeBracket(MiniJSParser.NewCalleeBracketContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NewCalleePrimary}
+	 * labeled alternative in {@link MiniJSParser#newCallee}.
+	 * @param ctx the parse tree
+	 */
+	void enterNewCalleePrimary(MiniJSParser.NewCalleePrimaryContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NewCalleePrimary}
+	 * labeled alternative in {@link MiniJSParser#newCallee}.
+	 * @param ctx the parse tree
+	 */
+	void exitNewCalleePrimary(MiniJSParser.NewCalleePrimaryContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NewCalleeNestedNew}
+	 * labeled alternative in {@link MiniJSParser#newCallee}.
+	 * @param ctx the parse tree
+	 */
+	void enterNewCalleeNestedNew(MiniJSParser.NewCalleeNestedNewContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NewCalleeNestedNew}
+	 * labeled alternative in {@link MiniJSParser#newCallee}.
+	 * @param ctx the parse tree
+	 */
+	void exitNewCalleeNestedNew(MiniJSParser.NewCalleeNestedNewContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NewCalleeDot}
+	 * labeled alternative in {@link MiniJSParser#newCallee}.
+	 * @param ctx the parse tree
+	 */
+	void enterNewCalleeDot(MiniJSParser.NewCalleeDotContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NewCalleeDot}
+	 * labeled alternative in {@link MiniJSParser#newCallee}.
+	 * @param ctx the parse tree
+	 */
+	void exitNewCalleeDot(MiniJSParser.NewCalleeDotContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code IdentMemberName}
+	 * labeled alternative in {@link MiniJSParser#memberName}.
+	 * @param ctx the parse tree
+	 */
+	void enterIdentMemberName(MiniJSParser.IdentMemberNameContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code IdentMemberName}
+	 * labeled alternative in {@link MiniJSParser#memberName}.
+	 * @param ctx the parse tree
+	 */
+	void exitIdentMemberName(MiniJSParser.IdentMemberNameContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PrivateMemberName}
+	 * labeled alternative in {@link MiniJSParser#memberName}.
+	 * @param ctx the parse tree
+	 */
+	void enterPrivateMemberName(MiniJSParser.PrivateMemberNameContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PrivateMemberName}
+	 * labeled alternative in {@link MiniJSParser#memberName}.
+	 * @param ctx the parse tree
+	 */
+	void exitPrivateMemberName(MiniJSParser.PrivateMemberNameContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code KeywordMemberName}
+	 * labeled alternative in {@link MiniJSParser#memberName}.
+	 * @param ctx the parse tree
+	 */
+	void enterKeywordMemberName(MiniJSParser.KeywordMemberNameContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code KeywordMemberName}
+	 * labeled alternative in {@link MiniJSParser#memberName}.
+	 * @param ctx the parse tree
+	 */
+	void exitKeywordMemberName(MiniJSParser.KeywordMemberNameContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ThisExpression}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterThisExpression(MiniJSParser.ThisExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ThisExpression}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitThisExpression(MiniJSParser.ThisExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SuperExpression}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterSuperExpression(MiniJSParser.SuperExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SuperExpression}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitSuperExpression(MiniJSParser.SuperExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code IdentPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterIdentPrimaryExpr(MiniJSParser.IdentPrimaryExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code IdentPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitIdentPrimaryExpr(MiniJSParser.IdentPrimaryExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LiteralPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterLiteralPrimaryExpr(MiniJSParser.LiteralPrimaryExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LiteralPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitLiteralPrimaryExpr(MiniJSParser.LiteralPrimaryExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code TemplatePrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterTemplatePrimaryExpr(MiniJSParser.TemplatePrimaryExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code TemplatePrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitTemplatePrimaryExpr(MiniJSParser.TemplatePrimaryExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ArrayPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterArrayPrimaryExpr(MiniJSParser.ArrayPrimaryExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ArrayPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitArrayPrimaryExpr(MiniJSParser.ArrayPrimaryExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ObjectPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterObjectPrimaryExpr(MiniJSParser.ObjectPrimaryExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ObjectPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitObjectPrimaryExpr(MiniJSParser.ObjectPrimaryExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code FuncPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterFuncPrimaryExpr(MiniJSParser.FuncPrimaryExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code FuncPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitFuncPrimaryExpr(MiniJSParser.FuncPrimaryExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ClassPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterClassPrimaryExpr(MiniJSParser.ClassPrimaryExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ClassPrimaryExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitClassPrimaryExpr(MiniJSParser.ClassPrimaryExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ParenOrSequenceExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterParenOrSequenceExpr(MiniJSParser.ParenOrSequenceExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ParenOrSequenceExpr}
+	 * labeled alternative in {@link MiniJSParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitParenOrSequenceExpr(MiniJSParser.ParenOrSequenceExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ArgumentsList}
+	 * labeled alternative in {@link MiniJSParser#arguments}.
+	 * @param ctx the parse tree
+	 */
+	void enterArgumentsList(MiniJSParser.ArgumentsListContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ArgumentsList}
+	 * labeled alternative in {@link MiniJSParser#arguments}.
+	 * @param ctx the parse tree
+	 */
+	void exitArgumentsList(MiniJSParser.ArgumentsListContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SpreadArgument}
+	 * labeled alternative in {@link MiniJSParser#argument}.
+	 * @param ctx the parse tree
+	 */
+	void enterSpreadArgument(MiniJSParser.SpreadArgumentContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SpreadArgument}
+	 * labeled alternative in {@link MiniJSParser#argument}.
+	 * @param ctx the parse tree
+	 */
+	void exitSpreadArgument(MiniJSParser.SpreadArgumentContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code NormalArgument}
+	 * labeled alternative in {@link MiniJSParser#argument}.
+	 * @param ctx the parse tree
+	 */
+	void enterNormalArgument(MiniJSParser.NormalArgumentContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code NormalArgument}
+	 * labeled alternative in {@link MiniJSParser#argument}.
+	 * @param ctx the parse tree
+	 */
+	void exitNormalArgument(MiniJSParser.NormalArgumentContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link MiniJSParser#assignmentOperator}.
 	 * @param ctx the parse tree

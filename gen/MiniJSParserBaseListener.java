@@ -1,4 +1,4 @@
-// Generated from C:/Users/bayan/IdeaProjects/compiler/src/MiniJSParser.g4 by ANTLR 4.13.2
+// Generated from src/MiniJSParser.g4 by ANTLR 4.13.1
 
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ErrorNode;
@@ -28,13 +28,13 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBlock(MiniJSParser.BlockContext ctx) { }
+	@Override public void enterBlockStatement(MiniJSParser.BlockStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBlock(MiniJSParser.BlockContext ctx) { }
+	@Override public void exitBlockStatement(MiniJSParser.BlockStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -268,13 +268,13 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterLabelledStatement(MiniJSParser.LabelledStatementContext ctx) { }
+	@Override public void enterLabeledStatement(MiniJSParser.LabeledStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitLabelledStatement(MiniJSParser.LabelledStatementContext ctx) { }
+	@Override public void exitLabeledStatement(MiniJSParser.LabeledStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -388,133 +388,157 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterCaseBlock(MiniJSParser.CaseBlockContext ctx) { }
+	@Override public void enterSwitchCaseBlock(MiniJSParser.SwitchCaseBlockContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitCaseBlock(MiniJSParser.CaseBlockContext ctx) { }
+	@Override public void exitSwitchCaseBlock(MiniJSParser.SwitchCaseBlockContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterCaseClause(MiniJSParser.CaseClauseContext ctx) { }
+	@Override public void enterSwitchCaseClause(MiniJSParser.SwitchCaseClauseContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitCaseClause(MiniJSParser.CaseClauseContext ctx) { }
+	@Override public void exitSwitchCaseClause(MiniJSParser.SwitchCaseClauseContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterDefaultClause(MiniJSParser.DefaultClauseContext ctx) { }
+	@Override public void enterSwitchDefaultClause(MiniJSParser.SwitchDefaultClauseContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitDefaultClause(MiniJSParser.DefaultClauseContext ctx) { }
+	@Override public void exitSwitchDefaultClause(MiniJSParser.SwitchDefaultClauseContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterDoWhileStmt(MiniJSParser.DoWhileStmtContext ctx) { }
+	@Override public void enterDoWhileStatement(MiniJSParser.DoWhileStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitDoWhileStmt(MiniJSParser.DoWhileStmtContext ctx) { }
+	@Override public void exitDoWhileStatement(MiniJSParser.DoWhileStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterWhileStmt(MiniJSParser.WhileStmtContext ctx) { }
+	@Override public void enterWhileStatement(MiniJSParser.WhileStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitWhileStmt(MiniJSParser.WhileStmtContext ctx) { }
+	@Override public void exitWhileStatement(MiniJSParser.WhileStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterForStmt(MiniJSParser.ForStmtContext ctx) { }
+	@Override public void enterForStatement(MiniJSParser.ForStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitForStmt(MiniJSParser.ForStmtContext ctx) { }
+	@Override public void exitForStatement(MiniJSParser.ForStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterForInStmt(MiniJSParser.ForInStmtContext ctx) { }
+	@Override public void enterForInStatement(MiniJSParser.ForInStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitForInStmt(MiniJSParser.ForInStmtContext ctx) { }
+	@Override public void exitForInStatement(MiniJSParser.ForInStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterForOfStmt(MiniJSParser.ForOfStmtContext ctx) { }
+	@Override public void enterForOfStatement(MiniJSParser.ForOfStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitForOfStmt(MiniJSParser.ForOfStmtContext ctx) { }
+	@Override public void exitForOfStatement(MiniJSParser.ForOfStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterForAwaitOfStmt(MiniJSParser.ForAwaitOfStmtContext ctx) { }
+	@Override public void enterForAwaitOfStatement(MiniJSParser.ForAwaitOfStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitForAwaitOfStmt(MiniJSParser.ForAwaitOfStmtContext ctx) { }
+	@Override public void exitForAwaitOfStatement(MiniJSParser.ForAwaitOfStatementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterForInit(MiniJSParser.ForInitContext ctx) { }
+	@Override public void enterForInitVar(MiniJSParser.ForInitVarContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitForInit(MiniJSParser.ForInitContext ctx) { }
+	@Override public void exitForInitVar(MiniJSParser.ForInitVarContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterForEachTarget(MiniJSParser.ForEachTargetContext ctx) { }
+	@Override public void enterForInitExpr(MiniJSParser.ForInitExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitForEachTarget(MiniJSParser.ForEachTargetContext ctx) { }
+	@Override public void exitForInitExpr(MiniJSParser.ForInitExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterForEachVarDecl(MiniJSParser.ForEachVarDeclContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitForEachVarDecl(MiniJSParser.ForEachVarDeclContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterForEachExpr(MiniJSParser.ForEachExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitForEachExpr(MiniJSParser.ForEachExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -568,6 +592,18 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterModuleSourceLiteral(MiniJSParser.ModuleSourceLiteralContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitModuleSourceLiteral(MiniJSParser.ModuleSourceLiteralContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterTemplateLiteral(MiniJSParser.TemplateLiteralContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -580,61 +616,193 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterArrayLiteral(MiniJSParser.ArrayLiteralContext ctx) { }
+	@Override public void enterTemplateChunkPart(MiniJSParser.TemplateChunkPartContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitArrayLiteral(MiniJSParser.ArrayLiteralContext ctx) { }
+	@Override public void exitTemplateChunkPart(MiniJSParser.TemplateChunkPartContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterArrayElement(MiniJSParser.ArrayElementContext ctx) { }
+	@Override public void enterTemplateExprPart(MiniJSParser.TemplateExprPartContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitArrayElement(MiniJSParser.ArrayElementContext ctx) { }
+	@Override public void exitTemplateExprPart(MiniJSParser.TemplateExprPartContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterObjectLiteral(MiniJSParser.ObjectLiteralContext ctx) { }
+	@Override public void enterSpreadElement(MiniJSParser.SpreadElementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitObjectLiteral(MiniJSParser.ObjectLiteralContext ctx) { }
+	@Override public void exitSpreadElement(MiniJSParser.SpreadElementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterPropertyDefinition(MiniJSParser.PropertyDefinitionContext ctx) { }
+	@Override public void enterArrayExpression(MiniJSParser.ArrayExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitPropertyDefinition(MiniJSParser.PropertyDefinitionContext ctx) { }
+	@Override public void exitArrayExpression(MiniJSParser.ArrayExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterPropertyName(MiniJSParser.PropertyNameContext ctx) { }
+	@Override public void enterArrayElementSlot(MiniJSParser.ArrayElementSlotContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitPropertyName(MiniJSParser.PropertyNameContext ctx) { }
+	@Override public void exitArrayElementSlot(MiniJSParser.ArrayElementSlotContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterSpreadArrayElem(MiniJSParser.SpreadArrayElemContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSpreadArrayElem(MiniJSParser.SpreadArrayElemContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterNormalArrayElem(MiniJSParser.NormalArrayElemContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitNormalArrayElem(MiniJSParser.NormalArrayElemContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterObjectExpression(MiniJSParser.ObjectExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitObjectExpression(MiniJSParser.ObjectExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterKeyValueProperty(MiniJSParser.KeyValuePropertyContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitKeyValueProperty(MiniJSParser.KeyValuePropertyContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterMethodProperty(MiniJSParser.MethodPropertyContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitMethodProperty(MiniJSParser.MethodPropertyContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterShorthandProperty(MiniJSParser.ShorthandPropertyContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitShorthandProperty(MiniJSParser.ShorthandPropertyContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterSpreadProperty(MiniJSParser.SpreadPropertyContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSpreadProperty(MiniJSParser.SpreadPropertyContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterIdentifierPropertyName(MiniJSParser.IdentifierPropertyNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitIdentifierPropertyName(MiniJSParser.IdentifierPropertyNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterReservedPropertyName(MiniJSParser.ReservedPropertyNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitReservedPropertyName(MiniJSParser.ReservedPropertyNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLiteralPropertyName(MiniJSParser.LiteralPropertyNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLiteralPropertyName(MiniJSParser.LiteralPropertyNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterComputedPropertyName(MiniJSParser.ComputedPropertyNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitComputedPropertyName(MiniJSParser.ComputedPropertyNameContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -652,85 +820,145 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBindingPattern(MiniJSParser.BindingPatternContext ctx) { }
+	@Override public void enterArrayPattern(MiniJSParser.ArrayPatternContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBindingPattern(MiniJSParser.BindingPatternContext ctx) { }
+	@Override public void exitArrayPattern(MiniJSParser.ArrayPatternContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBindingDefault(MiniJSParser.BindingDefaultContext ctx) { }
+	@Override public void enterObjectPattern(MiniJSParser.ObjectPatternContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBindingDefault(MiniJSParser.BindingDefaultContext ctx) { }
+	@Override public void exitObjectPattern(MiniJSParser.ObjectPatternContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBindingProperty(MiniJSParser.BindingPropertyContext ctx) { }
+	@Override public void enterBindingElementSlot(MiniJSParser.BindingElementSlotContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBindingProperty(MiniJSParser.BindingPropertyContext ctx) { }
+	@Override public void exitBindingElementSlot(MiniJSParser.BindingElementSlotContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterObjectRest(MiniJSParser.ObjectRestContext ctx) { }
+	@Override public void enterBindingDefaultElem(MiniJSParser.BindingDefaultElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitObjectRest(MiniJSParser.ObjectRestContext ctx) { }
+	@Override public void exitBindingDefaultElem(MiniJSParser.BindingDefaultElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterVariableStatement(MiniJSParser.VariableStatementContext ctx) { }
+	@Override public void enterKeyValueBindingProperty(MiniJSParser.KeyValueBindingPropertyContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitVariableStatement(MiniJSParser.VariableStatementContext ctx) { }
+	@Override public void exitKeyValueBindingProperty(MiniJSParser.KeyValueBindingPropertyContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterVariableDeclaration(MiniJSParser.VariableDeclarationContext ctx) { }
+	@Override public void enterShorthandBindingProperty(MiniJSParser.ShorthandBindingPropertyContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitVariableDeclaration(MiniJSParser.VariableDeclarationContext ctx) { }
+	@Override public void exitShorthandBindingProperty(MiniJSParser.ShorthandBindingPropertyContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterConstDeclaration(MiniJSParser.ConstDeclarationContext ctx) { }
+	@Override public void enterObjectRestElem(MiniJSParser.ObjectRestElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitConstDeclaration(MiniJSParser.ConstDeclarationContext ctx) { }
+	@Override public void exitObjectRestElem(MiniJSParser.ObjectRestElemContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterVarLetDeclaration(MiniJSParser.VarLetDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitVarLetDeclaration(MiniJSParser.VarLetDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterConstVariableDeclaration(MiniJSParser.ConstVariableDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitConstVariableDeclaration(MiniJSParser.ConstVariableDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterIdVariableDeclarator(MiniJSParser.IdVariableDeclaratorContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitIdVariableDeclarator(MiniJSParser.IdVariableDeclaratorContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterPatternVariableDeclarator(MiniJSParser.PatternVariableDeclaratorContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitPatternVariableDeclarator(MiniJSParser.PatternVariableDeclaratorContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterConstVariableDeclarator(MiniJSParser.ConstVariableDeclaratorContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitConstVariableDeclarator(MiniJSParser.ConstVariableDeclaratorContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -748,61 +976,97 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterFormalParameters(MiniJSParser.FormalParametersContext ctx) { }
+	@Override public void enterEmptyFormalParams(MiniJSParser.EmptyFormalParamsContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitFormalParameters(MiniJSParser.FormalParametersContext ctx) { }
+	@Override public void exitEmptyFormalParams(MiniJSParser.EmptyFormalParamsContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterParameter(MiniJSParser.ParameterContext ctx) { }
+	@Override public void enterRestOnlyFormalParams(MiniJSParser.RestOnlyFormalParamsContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitParameter(MiniJSParser.ParameterContext ctx) { }
+	@Override public void exitRestOnlyFormalParams(MiniJSParser.RestOnlyFormalParamsContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBindingElement(MiniJSParser.BindingElementContext ctx) { }
+	@Override public void enterListFormalParams(MiniJSParser.ListFormalParamsContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBindingElement(MiniJSParser.BindingElementContext ctx) { }
+	@Override public void exitListFormalParams(MiniJSParser.ListFormalParamsContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterRestParameter(MiniJSParser.RestParameterContext ctx) { }
+	@Override public void enterFormalParameter(MiniJSParser.FormalParameterContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitRestParameter(MiniJSParser.RestParameterContext ctx) { }
+	@Override public void exitFormalParameter(MiniJSParser.FormalParameterContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterFunctionBody(MiniJSParser.FunctionBodyContext ctx) { }
+	@Override public void enterIdBindingElement(MiniJSParser.IdBindingElementContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitFunctionBody(MiniJSParser.FunctionBodyContext ctx) { }
+	@Override public void exitIdBindingElement(MiniJSParser.IdBindingElementContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterPatternBindingElement(MiniJSParser.PatternBindingElementContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitPatternBindingElement(MiniJSParser.PatternBindingElementContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterRestElement(MiniJSParser.RestElementContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitRestElement(MiniJSParser.RestElementContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterFunctionBlockBody(MiniJSParser.FunctionBlockBodyContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitFunctionBlockBody(MiniJSParser.FunctionBlockBodyContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -832,37 +1096,73 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterArrowFunction(MiniJSParser.ArrowFunctionContext ctx) { }
+	@Override public void enterArrowFunctionExpression(MiniJSParser.ArrowFunctionExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitArrowFunction(MiniJSParser.ArrowFunctionContext ctx) { }
+	@Override public void exitArrowFunctionExpression(MiniJSParser.ArrowFunctionExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterArrowParameters(MiniJSParser.ArrowParametersContext ctx) { }
+	@Override public void enterParenArrowParams(MiniJSParser.ParenArrowParamsContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitArrowParameters(MiniJSParser.ArrowParametersContext ctx) { }
+	@Override public void exitParenArrowParams(MiniJSParser.ParenArrowParamsContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterMethodDefinition(MiniJSParser.MethodDefinitionContext ctx) { }
+	@Override public void enterSingleIdArrowParam(MiniJSParser.SingleIdArrowParamContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitMethodDefinition(MiniJSParser.MethodDefinitionContext ctx) { }
+	@Override public void exitSingleIdArrowParam(MiniJSParser.SingleIdArrowParamContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterRegularMethodDef(MiniJSParser.RegularMethodDefContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitRegularMethodDef(MiniJSParser.RegularMethodDefContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterGetterMethodDef(MiniJSParser.GetterMethodDefContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitGetterMethodDef(MiniJSParser.GetterMethodDefContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterSetterMethodDef(MiniJSParser.SetterMethodDefContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSetterMethodDef(MiniJSParser.SetterMethodDefContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -904,61 +1204,133 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterClassElement(MiniJSParser.ClassElementContext ctx) { }
+	@Override public void enterClassMethodElem(MiniJSParser.ClassMethodElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitClassElement(MiniJSParser.ClassElementContext ctx) { }
+	@Override public void exitClassMethodElem(MiniJSParser.ClassMethodElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterImportStatement(MiniJSParser.ImportStatementContext ctx) { }
+	@Override public void enterClassFieldElem(MiniJSParser.ClassFieldElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitImportStatement(MiniJSParser.ImportStatementContext ctx) { }
+	@Override public void exitClassFieldElem(MiniJSParser.ClassFieldElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterImportClause(MiniJSParser.ImportClauseContext ctx) { }
+	@Override public void enterClassStaticBlockElem(MiniJSParser.ClassStaticBlockElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitImportClause(MiniJSParser.ImportClauseContext ctx) { }
+	@Override public void exitClassStaticBlockElem(MiniJSParser.ClassStaticBlockElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterNameSpaceImport(MiniJSParser.NameSpaceImportContext ctx) { }
+	@Override public void enterClassEmptyElem(MiniJSParser.ClassEmptyElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitNameSpaceImport(MiniJSParser.NameSpaceImportContext ctx) { }
+	@Override public void exitClassEmptyElem(MiniJSParser.ClassEmptyElemContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterNamedImports(MiniJSParser.NamedImportsContext ctx) { }
+	@Override public void enterImportDeclaration(MiniJSParser.ImportDeclarationContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitNamedImports(MiniJSParser.NamedImportsContext ctx) { }
+	@Override public void exitImportDeclaration(MiniJSParser.ImportDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterSideEffectImportDeclaration(MiniJSParser.SideEffectImportDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSideEffectImportDeclaration(MiniJSParser.SideEffectImportDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterDefaultImportClause(MiniJSParser.DefaultImportClauseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitDefaultImportClause(MiniJSParser.DefaultImportClauseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterNamespaceOnlyImportClause(MiniJSParser.NamespaceOnlyImportClauseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitNamespaceOnlyImportClause(MiniJSParser.NamespaceOnlyImportClauseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterNamedOnlyImportClause(MiniJSParser.NamedOnlyImportClauseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitNamedOnlyImportClause(MiniJSParser.NamedOnlyImportClauseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterImportNamespaceSpecifier(MiniJSParser.ImportNamespaceSpecifierContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitImportNamespaceSpecifier(MiniJSParser.ImportNamespaceSpecifierContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterNamedImportsList(MiniJSParser.NamedImportsListContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitNamedImportsList(MiniJSParser.NamedImportsListContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -976,25 +1348,61 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterExportStatement(MiniJSParser.ExportStatementContext ctx) { }
+	@Override public void enterExportDefaultDeclaration(MiniJSParser.ExportDefaultDeclarationContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitExportStatement(MiniJSParser.ExportStatementContext ctx) { }
+	@Override public void exitExportDefaultDeclaration(MiniJSParser.ExportDefaultDeclarationContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterNamedExports(MiniJSParser.NamedExportsContext ctx) { }
+	@Override public void enterExportDeclDeclaration(MiniJSParser.ExportDeclDeclarationContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitNamedExports(MiniJSParser.NamedExportsContext ctx) { }
+	@Override public void exitExportDeclDeclaration(MiniJSParser.ExportDeclDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterExportAllDeclaration(MiniJSParser.ExportAllDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitExportAllDeclaration(MiniJSParser.ExportAllDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterExportNamedListDeclaration(MiniJSParser.ExportNamedListDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitExportNamedListDeclaration(MiniJSParser.ExportNamedListDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterNamedExportsList(MiniJSParser.NamedExportsListContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitNamedExportsList(MiniJSParser.NamedExportsListContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -1012,73 +1420,445 @@ public class MiniJSParserBaseListener implements MiniJSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterExpression(MiniJSParser.ExpressionContext ctx) { }
+	@Override public void enterYieldExpression(MiniJSParser.YieldExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitExpression(MiniJSParser.ExpressionContext ctx) { }
+	@Override public void exitYieldExpression(MiniJSParser.YieldExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterNewCallee(MiniJSParser.NewCalleeContext ctx) { }
+	@Override public void enterDotMemberExpression(MiniJSParser.DotMemberExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitNewCallee(MiniJSParser.NewCalleeContext ctx) { }
+	@Override public void exitDotMemberExpression(MiniJSParser.DotMemberExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterMemberName(MiniJSParser.MemberNameContext ctx) { }
+	@Override public void enterNewExpression(MiniJSParser.NewExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitMemberName(MiniJSParser.MemberNameContext ctx) { }
+	@Override public void exitNewExpression(MiniJSParser.NewExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterPrimaryExpression(MiniJSParser.PrimaryExpressionContext ctx) { }
+	@Override public void enterConditionalExpression(MiniJSParser.ConditionalExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitPrimaryExpression(MiniJSParser.PrimaryExpressionContext ctx) { }
+	@Override public void exitConditionalExpression(MiniJSParser.ConditionalExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterArguments(MiniJSParser.ArgumentsContext ctx) { }
+	@Override public void enterOptionalDotMemberExpression(MiniJSParser.OptionalDotMemberExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitArguments(MiniJSParser.ArgumentsContext ctx) { }
+	@Override public void exitOptionalDotMemberExpression(MiniJSParser.OptionalDotMemberExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterArgument(MiniJSParser.ArgumentContext ctx) { }
+	@Override public void enterOptionalBracketMemberExpression(MiniJSParser.OptionalBracketMemberExpressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitArgument(MiniJSParser.ArgumentContext ctx) { }
+	@Override public void exitOptionalBracketMemberExpression(MiniJSParser.OptionalBracketMemberExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterPostfixUpdateExpression(MiniJSParser.PostfixUpdateExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitPostfixUpdateExpression(MiniJSParser.PostfixUpdateExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLogicalExpression(MiniJSParser.LogicalExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLogicalExpression(MiniJSParser.LogicalExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterOptionalCallExpression(MiniJSParser.OptionalCallExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitOptionalCallExpression(MiniJSParser.OptionalCallExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterBinaryExpression(MiniJSParser.BinaryExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitBinaryExpression(MiniJSParser.BinaryExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterAssignmentExpression(MiniJSParser.AssignmentExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitAssignmentExpression(MiniJSParser.AssignmentExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterTaggedTemplateExpression(MiniJSParser.TaggedTemplateExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitTaggedTemplateExpression(MiniJSParser.TaggedTemplateExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterPrefixExpression(MiniJSParser.PrefixExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitPrefixExpression(MiniJSParser.PrefixExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterBracketMemberExpression(MiniJSParser.BracketMemberExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitBracketMemberExpression(MiniJSParser.BracketMemberExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterArrowExpr(MiniJSParser.ArrowExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitArrowExpr(MiniJSParser.ArrowExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterPrimaryExpr(MiniJSParser.PrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitPrimaryExpr(MiniJSParser.PrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterCallExpression(MiniJSParser.CallExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitCallExpression(MiniJSParser.CallExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterNewCalleeBracket(MiniJSParser.NewCalleeBracketContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitNewCalleeBracket(MiniJSParser.NewCalleeBracketContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterNewCalleePrimary(MiniJSParser.NewCalleePrimaryContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitNewCalleePrimary(MiniJSParser.NewCalleePrimaryContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterNewCalleeNestedNew(MiniJSParser.NewCalleeNestedNewContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitNewCalleeNestedNew(MiniJSParser.NewCalleeNestedNewContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterNewCalleeDot(MiniJSParser.NewCalleeDotContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitNewCalleeDot(MiniJSParser.NewCalleeDotContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterIdentMemberName(MiniJSParser.IdentMemberNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitIdentMemberName(MiniJSParser.IdentMemberNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterPrivateMemberName(MiniJSParser.PrivateMemberNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitPrivateMemberName(MiniJSParser.PrivateMemberNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterKeywordMemberName(MiniJSParser.KeywordMemberNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitKeywordMemberName(MiniJSParser.KeywordMemberNameContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterThisExpression(MiniJSParser.ThisExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitThisExpression(MiniJSParser.ThisExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterSuperExpression(MiniJSParser.SuperExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSuperExpression(MiniJSParser.SuperExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterIdentPrimaryExpr(MiniJSParser.IdentPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitIdentPrimaryExpr(MiniJSParser.IdentPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLiteralPrimaryExpr(MiniJSParser.LiteralPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLiteralPrimaryExpr(MiniJSParser.LiteralPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterTemplatePrimaryExpr(MiniJSParser.TemplatePrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitTemplatePrimaryExpr(MiniJSParser.TemplatePrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterArrayPrimaryExpr(MiniJSParser.ArrayPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitArrayPrimaryExpr(MiniJSParser.ArrayPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterObjectPrimaryExpr(MiniJSParser.ObjectPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitObjectPrimaryExpr(MiniJSParser.ObjectPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterFuncPrimaryExpr(MiniJSParser.FuncPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitFuncPrimaryExpr(MiniJSParser.FuncPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterClassPrimaryExpr(MiniJSParser.ClassPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitClassPrimaryExpr(MiniJSParser.ClassPrimaryExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterParenOrSequenceExpr(MiniJSParser.ParenOrSequenceExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitParenOrSequenceExpr(MiniJSParser.ParenOrSequenceExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterArgumentsList(MiniJSParser.ArgumentsListContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitArgumentsList(MiniJSParser.ArgumentsListContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterSpreadArgument(MiniJSParser.SpreadArgumentContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSpreadArgument(MiniJSParser.SpreadArgumentContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterNormalArgument(MiniJSParser.NormalArgumentContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitNormalArgument(MiniJSParser.NormalArgumentContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
