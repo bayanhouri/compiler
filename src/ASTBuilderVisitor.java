@@ -100,7 +100,10 @@ public class ASTBuilderVisitor extends MiniJSParserBaseVisitor<ASTNode> {
     @Override public ASTNode visitForEachExpr(MiniJSParser.ForEachExprContext ctx) { return visit(ctx.expression()); }
     @Override public ASTNode visitTryStatement(MiniJSParser.TryStatementContext ctx) { return p3.visitTryStatement(ctx); }
     @Override public ASTNode visitCatchClause(MiniJSParser.CatchClauseContext ctx) { return p3.visitCatchClause(ctx); }
-    @Override public ASTNode visitFinallyClause(MiniJSParser.FinallyClauseContext ctx) { return visit(ctx.block()); }
+    @Override
+    public ASTNode visitFinallyClause(MiniJSParser.FinallyClauseContext ctx) {
+        return p3.visitFinallyClause(ctx);
+    }
 
     // ==================== تفويض قسم الشخص الثاني (Literals, Data Structures & Declarations) ====================
 

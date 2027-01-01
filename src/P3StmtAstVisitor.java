@@ -1,6 +1,10 @@
 import ast.ASTNode;
 import org.antlr.v4.runtime.tree.ParseTree;
+import ast.stmt.Program;
+import  ast.stmt.*;
 
+import java.util.ArrayList;
+import java.util.List;
 /**
  * ملف الزائر الخاص بالشخص الثالث فقط (فرع ast/p3-statements).
  * ضع صفوف عقد البرنامج والتعليمات والتحكم بالتدفق في src/ast/stmt/ واستوردها هنا.
@@ -18,116 +22,239 @@ public class P3StmtAstVisitor {
     }
 
     public ASTNode visitProgram(MiniJSParser.ProgramContext ctx) {
-        // TODO (P3): اجمع visit(stmt) لكل تعليمة في ctx.statement() وأعد new Program(body)
-        return root.todoNode("P3_Program", ctx);
+
+        List<ASTNode> body = new ArrayList<>();
+
+        for (MiniJSParser.StatementContext statement : ctx.statement()) {
+            body.add(visit(statement));
+        }
+
+        return new Program(body);
     }
 
     public ASTNode visitBlockStatement(MiniJSParser.BlockStatementContext ctx) {
-        // TODO (P3): اجمع visit(stmt) لكل تعليمة في ctx.statement() وأعد new BlockStatement(body)
-        return root.todoNode("P3_BlockStatement", ctx);
+
+        List<ASTNode> body = new ArrayList<>();
+
+        for (MiniJSParser.StatementContext statement : ctx.statement()) {
+            body.add(visit(statement));
+        }
+
+        return new BlockStatement(body);
     }
 
     public ASTNode visitEmptyStatement(MiniJSParser.EmptyStatementContext ctx) {
-        // TODO (P3): return new EmptyStatement();
-        return root.todoNode("P3_EmptyStatement", ctx);
+
+        return new EmptyStatement();
     }
 
     public ASTNode visitLabeledStatement(MiniJSParser.LabeledStatementContext ctx) {
-        // TODO (P3): return new LabeledStatement(visit(ctx.label), visit(ctx.body));
-        return root.todoNode("P3_LabeledStatement", ctx);
+
+        ASTNode label = visit(ctx.label);
+        ASTNode body = visit(ctx.body);
+
+        return new LabeledStatement(label, body);
     }
 
     public ASTNode visitExpressionStatement(MiniJSParser.ExpressionStatementContext ctx) {
-        // TODO (P3): return new ExpressionStatement(visit(ctx.expression()));
-        return root.todoNode("P3_ExpressionStatement", ctx);
+        ASTNode expression = visit(ctx.expression());
+
+        return new ExpressionStatement(expression);
     }
 
-    public ASTNode visitReturnStatement(MiniJSParser.ReturnStatementContext ctx) {
-        // TODO (P3): return new ReturnStatement(visit(ctx.expression()));
-        return root.todoNode("P3_ReturnStatement", ctx);
+    public ASTNode visitReturnStatement(
+            MiniJSParser.ReturnStatementContext ctx) {
+
+        ASTNode argument = visit(ctx.expression());
+
+        return new ReturnStatement(argument);
+    }
+    public ASTNode visitThrowStatement(
+            MiniJSParser.ThrowStatementContext ctx) {
+
+        ASTNode argument = visit(ctx.expression());
+
+        return new ThrowStatement(argument);
+    }
+    public ASTNode visitBreakStatement(
+            MiniJSParser.BreakStatementContext ctx) {
+
+        ASTNode label = visit(ctx.label);
+
+        return new BreakStatement(label);
+    }
+    public ASTNode visitContinueStatement(
+            MiniJSParser.ContinueStatementContext ctx) {
+
+        ASTNode label = visit(ctx.label);
+
+        return new ContinueStatement(label);
     }
 
-    public ASTNode visitThrowStatement(MiniJSParser.ThrowStatementContext ctx) {
-        // TODO (P3): return new ThrowStatement(visit(ctx.expression()));
-        return root.todoNode("P3_ThrowStatement", ctx);
-    }
+    public ASTNode visitDebuggerStatement(
+            MiniJSParser.DebuggerStatementContext ctx) {
 
-    public ASTNode visitBreakStatement(MiniJSParser.BreakStatementContext ctx) {
-        // TODO (P3): return new BreakStatement(visit(ctx.label));
-        return root.todoNode("P3_BreakStatement", ctx);
-    }
-
-    public ASTNode visitContinueStatement(MiniJSParser.ContinueStatementContext ctx) {
-        // TODO (P3): return new ContinueStatement(visit(ctx.label));
-        return root.todoNode("P3_ContinueStatement", ctx);
-    }
-
-    public ASTNode visitDebuggerStatement(MiniJSParser.DebuggerStatementContext ctx) {
-        // TODO (P3): return new DebuggerStatement();
-        return root.todoNode("P3_DebuggerStatement", ctx);
+        return new DebuggerStatement();
     }
 
     public ASTNode visitIfStatement(MiniJSParser.IfStatementContext ctx) {
-        // TODO (P3): return new IfStatement(visit(ctx.test), visit(ctx.consequent), visit(ctx.alternate));
-        return root.todoNode("P3_IfStatement", ctx);
-    }
 
+        ASTNode test = visit(ctx.test);
+
+        ASTNode consequent = visit(ctx.consequent);
+
+        ASTNode alternate = null;
+
+        if (ctx.alternate != null) {
+            alternate = visit(ctx.alternate);
+        }
+
+        return new IfStatement(test, consequent, alternate);
+    }
     public ASTNode visitSwitchStatement(MiniJSParser.SwitchStatementContext ctx) {
-        // TODO (P3): ابنِ SwitchStatement من ctx.discriminant و ctx.caseBlock()
-        return root.todoNode("P3_SwitchStatement", ctx);
+
+        ASTNode discriminant = visit(ctx.discriminant);
+        ASTNode caseBlock = visit(ctx.caseBlock());
+
+        return new SwitchStatement(discriminant, caseBlock);
     }
 
     public ASTNode visitSwitchCaseBlock(MiniJSParser.SwitchCaseBlockContext ctx) {
-        return root.todoNode("P3_SwitchCaseBlock", ctx);
+
+        List<ASTNode> clauses = new ArrayList<>();
+
+        for (ParseTree child : ctx.children) {
+
+            if (child instanceof MiniJSParser.SwitchCaseClauseContext ||
+                    child instanceof MiniJSParser.SwitchDefaultClauseContext) {
+
+                clauses.add(visit(child));
+            }
+        }
+
+        return new SwitchCaseBlock(clauses);
     }
 
-    public ASTNode visitSwitchCaseClause(MiniJSParser.SwitchCaseClauseContext ctx) {
-        // TODO (P3): return new SwitchCase(visit(ctx.test), consequentList);
-        return root.todoNode("P3_SwitchCase", ctx);
+    public ASTNode visitSwitchCaseClause(
+            MiniJSParser.SwitchCaseClauseContext ctx) {
+
+        ASTNode test = visit(ctx.test);
+
+        List<ASTNode> statements = new ArrayList<>();
+
+        for (MiniJSParser.StatementContext statement : ctx.statement()) {
+            statements.add(visit(statement));
+        }
+
+        return new SwitchCaseClause(test, statements);
     }
 
-    public ASTNode visitSwitchDefaultClause(MiniJSParser.SwitchDefaultClauseContext ctx) {
-        // TODO (P3): return new SwitchCase(null, consequentList);
-        return root.todoNode("P3_SwitchDefaultCase", ctx);
+    public ASTNode visitSwitchDefaultClause(
+            MiniJSParser.SwitchDefaultClauseContext ctx) {
+
+        List<ASTNode> statements = new ArrayList<>();
+
+        for (MiniJSParser.StatementContext statement : ctx.statement()) {
+            statements.add(visit(statement));
+        }
+
+        return new SwitchDefaultClause(statements);
+    }
+    public ASTNode visitDoWhileStatement(
+            MiniJSParser.DoWhileStatementContext ctx) {
+
+        ASTNode body = visit(ctx.body);
+        ASTNode test = visit(ctx.test);
+
+        return new DoWhileStatement(body, test);
     }
 
-    public ASTNode visitDoWhileStatement(MiniJSParser.DoWhileStatementContext ctx) {
-        // TODO (P3): return new DoWhileStatement(visit(ctx.body), visit(ctx.test));
-        return root.todoNode("P3_DoWhileStatement", ctx);
+    public ASTNode visitWhileStatement(
+            MiniJSParser.WhileStatementContext ctx) {
+
+        ASTNode test = visit(ctx.test);
+        ASTNode body = visit(ctx.body);
+
+        return new WhileStatement(test, body);
+    }
+    public ASTNode visitForStatement(
+            MiniJSParser.ForStatementContext ctx) {
+
+        ASTNode init = visit(ctx.forInit());
+
+        ASTNode test = ctx.test != null
+                ? visit(ctx.test)
+                : null;
+
+        ASTNode update = ctx.update != null
+                ? visit(ctx.update)
+                : null;
+
+        ASTNode body = visit(ctx.body);
+
+        return new ForStatement(init, test, update, body);
     }
 
-    public ASTNode visitWhileStatement(MiniJSParser.WhileStatementContext ctx) {
-        // TODO (P3): return new WhileStatement(visit(ctx.test), visit(ctx.body));
-        return root.todoNode("P3_WhileStatement", ctx);
-    }
+    public ASTNode visitForInStatement(
+            MiniJSParser.ForInStatementContext ctx) {
 
-    public ASTNode visitForStatement(MiniJSParser.ForStatementContext ctx) {
-        // TODO (P3): return new ForStatement(visit(ctx.forInit()), visit(ctx.test), visit(ctx.update), visit(ctx.body));
-        return root.todoNode("P3_ForStatement", ctx);
-    }
+        ASTNode left = visit(ctx.left);
+        ASTNode right = visit(ctx.right);
+        ASTNode body = visit(ctx.body);
 
-    public ASTNode visitForInStatement(MiniJSParser.ForInStatementContext ctx) {
-        // TODO (P3): return new ForInStatement(visit(ctx.left), visit(ctx.right), visit(ctx.body));
-        return root.todoNode("P3_ForInStatement", ctx);
+        return new ForInStatement(left, right, body);
     }
 
     public ASTNode visitForOfStatement(MiniJSParser.ForOfStatementContext ctx) {
-        // TODO (P3): return new ForOfStatement(visit(ctx.left), visit(ctx.right), visit(ctx.body), false);
-        return root.todoNode("P3_ForOfStatement", ctx);
-    }
+        ASTNode left = visit(ctx.left);
+        ASTNode right = visit(ctx.right);
+        ASTNode body = visit(ctx.body);
 
+        return new ForOfStatement(left, right, body);
+    }
     public ASTNode visitForAwaitOfStatement(MiniJSParser.ForAwaitOfStatementContext ctx) {
-        // TODO (P3): return new ForOfStatement(visit(ctx.left), visit(ctx.right), visit(ctx.body), true);
-        return root.todoNode("P3_ForAwaitOfStatement", ctx);
-    }
+        ASTNode left = visit(ctx.left);
+        ASTNode right = visit(ctx.right);
+        ASTNode body = visit(ctx.body);
 
+        return new ForAwaitOfStatement(left, right, body);
+    }
     public ASTNode visitTryStatement(MiniJSParser.TryStatementContext ctx) {
-        // TODO (P3): return new TryStatement(visit(ctx.block()), visit(ctx.catchClauseRule()), visit(ctx.finallyClauseRule()));
-        return root.todoNode("P3_TryStatement", ctx);
+
+        ASTNode block = visit(ctx.block());
+
+        ASTNode catchClause = null;
+        ASTNode finallyClause = null;
+
+        if (ctx.catchClauseRule() != null) {
+            catchClause = visit(ctx.catchClauseRule());
+        }
+
+        if (ctx.finallyClauseRule() != null) {
+            finallyClause = visit(ctx.finallyClauseRule());
+        }
+
+        return new TryStatement(block, catchClause, finallyClause);
     }
 
     public ASTNode visitCatchClause(MiniJSParser.CatchClauseContext ctx) {
-        // TODO (P3): return new CatchClause(param, visit(ctx.block()));
-        return root.todoNode("P3_CatchClause", ctx);
+
+        ASTNode parameter = null;
+
+        if (ctx.identifierRule() != null) {
+            parameter = visit(ctx.identifierRule());
+        } else if (ctx.bindingPattern() != null) {
+            parameter = visit(ctx.bindingPattern());
+        }
+
+        ASTNode block = visit(ctx.block());
+
+        return new CatchClause(parameter, block);
+    }
+    public ASTNode visitFinallyClause(MiniJSParser.FinallyClauseContext ctx) {
+
+        ASTNode block = visit(ctx.block());
+
+        return new FinallyClause(block);
     }
 }
